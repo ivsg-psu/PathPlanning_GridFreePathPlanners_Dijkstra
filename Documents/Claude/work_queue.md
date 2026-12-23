@@ -1,5 +1,5 @@
 # Work queue: Dijkstra   (updated 2026-12-23)
-Next IDs: Q005 · S001 · W005 · D003 · T001 · B003 · L001 · R001
+Next IDs: Q010 · S001 · W007 · D008 · T002 · B003 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -9,41 +9,76 @@ Next IDs: Q005 · S001 · W005 · D003 · T001 · B003 · L001 · R001
 
 ## Names
 *Names a cold reader (who knows the user's projects but not this session) would not know.*
-- **distance matrix (`p2pdist`)**: the table of straight-line distances between all points, `Inf` where an obstacle blocks the line; made by `fcn_point_to_point_distances.m`, read by `fcn_Dijkstra_paths.m`.
-- **one-way matrix**: a distance matrix where going from m to n differs from going from n to m.
+- **distance matrix (`p2pdist`)**: the table of straight-line distances between all points, `Inf` where an obstacle blocks the line; made by `fcn_Dijkstra_calcPointToPointDistances`, read by `fcn_Dijkstra_findShortestPaths`.
+- **the old names**: `fcn_Dijkstra_paths` and `fcn_point_to_point_distances`, which now only warn and call the two functions above.
+- **step size (`accuracy`)**: how far apart the points are at which a line is tested against the obstacles, as a fraction of the line's length.
 
 ## Priorities
-*As of: 2026-12-23 01:02*
+*As of: 2026-12-23 05:47*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The repo follows the current IVSG template, with a demo
-*The repo holds two functions from 2021, their test scripts from 2026-12-23, and a two-line README; nothing yet shows a new user how to use them.*
-- **Status:** Waiting
+### #1 The new demos look right on screen, and the template work is on main
+*The repo was moved to IVSG template v1.8 with six demos, their explanations and a new README. Claude checked them in hidden runs; no one has seen them on a screen yet.*
+- **Status:** Now
 - **Goal:** G2
-- **What:** There is no demo, `Functions` folder, installer or usage text; `fcn_point_to_point_distances` lacks the repo's name; `.gitignore` lacks the template's `Utilities/` line; bad inputs get no clear error.
-- **Why:** A new user has only the comments in the code.
-- **How:** Skill `repo-migration`, on its own branch; list every caller before any rename.
-- **Then:** Sean tests, merges and makes the release.
+- **What:** Watch the demo menu and the six demos, judge them, then merge the branch `claude/2026-12-23-after-merge`.
+- **Why:** Hidden runs cannot show whether the pace, the wording and the look are good, or how the menu window and buttons appear.
+- **How:** The steps of T001, under "Tests to run".
+- **Then:** Claude fixes what Sean notes; after the merge, Sean may publish a first release.
 - **Next by:** Sean
-- **Next:** Answer the open half of Q004 (template work, or not?).
-- **Sean's part:** Light: one click now; tests and a merge later
-- **Duration:** Claude 30 min (estimated), Sean 30 min (estimated)
-- **Can start:** when Q004 is answered
-- **Waits on:** Q004, and Q001 before any rename
-- **As of:** 2026-12-23 01:02
-- **ID:** W003
+- **Next:** Run T001.
+- **Sean's part:** Light: watch six short demos (about 2 minutes of playing), then merge
+- **Duration:** Sean 10 min (estimated)
+- **Can start:** now
+- **As of:** 2026-12-23 05:47
+- **ID:** T001
+
+### #2 No obstacle can be missed, whatever the step size
+*Demo 6 shows the limit: a line is tested only at points, so a thin wall or a cut corner can slip between them, with no warning.*
+- **Status:** Someday
+- **Goal:** G1
+- **What:** Replace the test at points in `fcn_Dijkstra_calcPointToPointDistances` by a calculation of where a line crosses each obstacle's edges.
+- **Why:** A missed wall gives a path through it that looks right. With step 0.25 and a wall 0.3 thick, the path was 10.77 long instead of 10.79, because it cut a corner.
+- **How:** Tests first (thin wall, cut corner, along an edge, touching a corner), then compare with the present function on the 300 saved maps. The input `accuracy` would no longer matter, so what becomes of it is Sean's choice.
+- **Then:** Sean reviews the branch.
+- **Next by:** Sean
+- **Next:** Say whether this is wanted.
+- **Sean's part:** Light: one answer, then a review
+- **Duration:** Claude 15 min (estimated), Sean 5 min
+- **Can start:** someday
+- **As of:** 2026-12-23 05:47
+- **ID:** W005
+
+### #3 The two old function names are gone
+*They stay for now so that code in other repos keeps running, and give a deprecation warning each time.*
+- **Status:** Blocked
+- **Goal:** G1
+- **What:** Remove `fcn_Dijkstra_paths.m` and `fcn_point_to_point_distances.m` with their test scripts.
+- **Why:** Two names for one function confuse readers, and one of them gives a different answer for a node that cannot be reached.
+- **How:** Find the callers first. RepoCensus found none in 83 public repos (census of 2026-12-23 04:51); 204 repos, private ones among them, were not searched.
+- **Then:** Sean removes the files; the next release notes say so.
+- **Next by:** Sean
+- **Next:** Say when a release with the warnings has been out long enough.
+- **Sean's part:** Light: one answer
+- **Duration:** Claude 5 min (estimated), Sean 5 min
+- **Can start:** after a release that holds the warnings
+- **Waits on:** a first release, and time for callers to see the warning
+- **As of:** 2026-12-23 05:47
+- **ID:** W006
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q001** Which repos call the Dijkstra repo's two functions, `fcn_Dijkstra_paths` and `fcn_point_to_point_distances`? (A) None that Sean knows of: Claude may rename them during the template work. (B) Some do: Sean names them, and Claude lists every call before a rename. (C) Not sure: the names stay as they are.
-- **Q002** What units and axes do the x and y inputs of the Dijkstra repo use? The code states none. (A) Any consistent unit, x and y in a plane: documented that way. (B) Meters, x east and y north. (C) Meters, x forward and y left.
-- **Q004** (the goals are accepted, D002; only the template work is open) Should the Dijkstra repo be brought to the current IVSG template, and are the draft goals right (W003; goals: right answers from both functions, and a demo a new user can run)? (A) Yes to both. (B) Goals yes, but only tests for the two functions, no template work. (C) Leave the code as an archive: W001 to W003 are closed and the goals rewritten.
+- (none)
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- (none)
+- **T001** The demo menu and the six demos on screen. Code has checked: every demo runs, prints nothing, keeps its plot box still, steps back and forward, and gives the right numbers. Only a person can judge the rest.
+  - Setup: open MATLAB in the repo's folder and type `close all; clear functions; clc; script_demo_Dijkstra`
+  - (A) In the menu, press Enter six times, once after each demo is closed. Is the order of the demos right for a new student?
+  - (B) In each demo: is the pace right, and is each panel's text clear? Demo 1 has the most text; demo 5 is an animation.
+  - (C) Look: is any label on top of a line, or any colour hard to tell apart?
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
@@ -55,11 +90,12 @@ Next IDs: Q005 · S001 · W005 · D003 · T001 · B003 · L001 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
-- **B001** (closed 2026-12-23) `fcn_Dijkstra_paths` gave `Inf` for node 2 of `[0 1; Inf 0]`, which is 1 away, and ran to its limit and printed "loopBreaker" when a group of nodes could not be reached. **Cause:** nodes with no way out were subtracted from the number of nodes to visit, and nothing stopped the search when no reachable node was left. **Fix:** the count is gone; the search stops when no reachable node is left. **Guard:** cases 90001 to 90003 in `script_test_fcn_Dijkstra_paths.m`; 400 random matrices also match MATLAB's `digraph`. **Left as it was:** an unreachable node still gets the path `1`, because the outputs stay the same until the callers are known (Q001).
-- **B002** (closed 2026-12-23) `fcn_point_to_point_distances` stopped with "Size inputs must be integers" for `accuracy` 0.3 on level and upright lines, and let a slanted line end inside an obstacle. **Cause:** the number of test points was `1/accuracy + 1`, and the colon steps stopped before the line's end. **Fix:** `linspace` with a whole number of points, both ends included. **Guard:** cases 90001 to 90003 in `script_test_fcn_point_to_point_distances.m`.
-- **Before and after both fixes:** 300 random maps with steps that divide 1 evenly gave the same 57,145 matrix entries and the same paths (scripts `claudeRun_before.m` and `claudeRun_after.m` in Claude's work folder, `scratch`).
+- **B001** (closed 2026-12-23) `fcn_Dijkstra_paths` gave `Inf` for node 2 of `[0 1; Inf 0]`, which is 1 away, and ran to its limit and printed "loopBreaker" when a group of nodes could not be reached. **Cause:** nodes with no way out were subtracted from the number of nodes to visit, and nothing stopped the search when no reachable node was left. **Fix:** the count is gone; the search stops when no reachable node is left. **Guard:** the BUG B001 cases in `script_test_fcn_Dijkstra_findShortestPaths.m`; 400 random matrices also match MATLAB's `digraph`.
+- **B002** (closed 2026-12-23) `fcn_point_to_point_distances` stopped with "Size inputs must be integers" for `accuracy` 0.3 on level and upright lines, and let a slanted line end inside an obstacle. **Cause:** the number of test points was `1/accuracy + 1`, and the colon steps stopped before the line's end. **Fix:** `linspace` with a whole number of points, both ends included. **Guard:** the BUG B002 cases in `script_test_fcn_Dijkstra_calcPointToPointDistances.m`.
+- **W003** (finished 2026-12-23) How it was checked: the bootstrap block and the installer are byte for byte those of Templates (release v1.8); the old names give the answers saved before the bug fixes on 300 of 300 random maps; all 7 test scripts pass; the main demo ran from a clean path with every demo played from the menu; every "Try this" change in the explanation files was run; the README's example was run as printed. All hidden, R2025b.
 
 ## Finished (newest first)
+- 2026-12-23 W003 The repo follows IVSG template release v1.8: layout, bootstrap, demo menu, six demos with explanation files, README, method document; both functions renamed, with input checks and plots (see Item notes). On the branch, not merged yet (T001).
 - 2026-12-23 Sean merged `claude/2026-12-23-kit-add` into `main` (pull request 1, 26bc682): the kit files, W001, W002 and W004. Checked after a fetch: `main` and the branch hold the same files.
 - 2026-12-23 W001 `fcn_Dijkstra_paths` handles one-way matrices and unreachable nodes (B001; see Item notes).
 - 2026-12-23 W002 `fcn_point_to_point_distances` handles steps that do not divide 1 evenly (B002; see Item notes).

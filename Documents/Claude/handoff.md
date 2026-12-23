@@ -1,10 +1,10 @@
-# Handoff — 2026-12-23 02:43 ET
-Was doing: recorded that Sean merged claude/2026-12-23-kit-add into main (26bc682), with the kit files and the W001 and W002 fixes.
-Files touched (uncommitted): none once the record commit on claude/2026-12-23-after-merge is made (git log shows it)
+# Handoff — 2026-12-23 05:47 ET
+Was doing: W003, the move to IVSG template release v1.8 with six demos, README and documentation: built and tested hidden.
+Files touched (uncommitted): none once the W003 commit on claude/2026-12-23-after-merge is made (git log shows it)
 Running now: nothing
-Next step: none until Sean answers Q004; then W003 (template and demo), continuing on claude/2026-12-23-after-merge, which was made from the merged main and holds only this record update.
-Open questions: Q001, Q002, Q004 (template half only) (work_queue.md, Waiting on the user)
-Waiting on the user: Q001, Q002, Q004. No merge request for claude/2026-12-23-after-merge: records only.
+Next step: Sean runs T001 (the demos on screen) and merges claude/2026-12-23-after-merge. Then `git fetch origin` and a new branch from origin/main. W005 (exact obstacle test) and W006 (remove the old names) wait on Sean.
+Open questions: none
+Waiting on the user: T001 and the merge; W005: wanted or not
 Gotchas found this session: see CLAUDE.md, Gotchas
 Commit message ready: none pending
-Context not carried over: none (GitHub: ivsg-psu/PathPlanning_GridFreePathPlanners_Dijkstra)
+Context not carried over: none. Claude's hidden checks are in Project_Dijkstra\scratch: claudeRun_testCore, _testPanels, _testMenu, _demosA to _demosD, _mainA to _mainC, _tryThis, _docs.

@@ -1,2 +1,302 @@
 # PathPlanning_GridFreePathPlanners_Dijkstra
-The repo for grid-free path planning using Dijkstra's algorithm, first started by Seth Tau (2018+)
+
+<!--
+The following template is based on:
+Best-README-Template
+Search for this, and you will find!
+-->
+<!-- PROJECT LOGO -->
+<br />
+<p align="center">
+
+  <h2 align="center"> PathPlanning_GridFreePathPlanners_Dijkstra
+  </h2>
+
+  <p align="center">
+    Grid-free path planning using Dijkstra's algorithm: the shortest path from a start to an end around polygon obstacles, with no grid laid over the map. First started by Seth Tau (2018+).
+    <br />
+    <br />
+    <a href="https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_Dijkstra/tree/main/Documents">View Documents</a>
+    ·
+    <a href="https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_Dijkstra/issues">Report Bug</a>
+    ·
+    <a href="https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_Dijkstra/issues">Request Feature</a>
+  </p>
+</p>
+
+IVSG template: README v1.1 (2026-12-12)
+
+***
+
+<!-- TABLE OF CONTENTS -->
+<details open="open">
+  <summary><h2 style="display: inline-block">Table of Contents</h2></summary>
+  <ol>
+    <li><a href="#about-the-project">About the Project</a></li>
+    <li>
+      <a href="#getting-started">Getting Started</a>
+      <ul>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#directories">Top-Level Directories</a></li>
+        <li><a href="#dependencies">Dependencies</a></li>
+      </ul>
+    </li>
+    <li><a href="#functions">Functions</a></li>
+    <li>
+      <a href="#usage">Usage</a>
+      <ul>
+        <li><a href="#plan-a-path">Plan a path</a></li>
+        <li><a href="#demos">Demos</a></li>
+        <li><a href="#general-usage">General Usage</a></li>
+        <li><a href="#calling-convention-required-inputs-then-namevalue-options">Calling Convention</a></li>
+        <li><a href="#code-that-uses-the-old-function-names">Code that uses the old function names</a></li>
+      </ul>
+    </li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#release-notes">Release notes</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol>
+</details>
+
+***
+
+<!-- ABOUT THE PROJECT -->
+## About The Project
+
+A shortest path around polygon obstacles only bends at their corners. So there is no need to lay a grid over the map: it is enough to look at the start, the end and the corners. This repo does that in two steps:
+
+1. measure the straight line between every two of those points, and leave out the lines that an obstacle blocks;
+2. find the shortest path along the lines that are left, with Dijkstra's algorithm.
+
+![Three grey obstacles between a start and an end, the lines that cross none of them in green, the shortest path to every corner in orange, and the shortest path to the end in blue](Images/DemoExplanation_aroundObstacles_lastPanel.png)
+
+The second step also works on its own, for any table of distances, times or costs between points, including one-way ones.
+
+How it works, what it assumes and its limits: [Documents/Documentation_Dijkstra_planningMethod.md](Documents/Documentation_Dijkstra_planningMethod.md).
+
+<a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
+
+***
+
+<!-- GETTING STARTED -->
+## Getting Started
+
+To get a local copy up and running follow these simple steps.
+
+### Installation
+
+1. Make sure to run MATLAB R2025b or later. The code requires at least R2021a, because the functions use arguments blocks with Name=Value optional inputs (see <a href="#calling-convention-required-inputs-then-namevalue-options">Calling Convention</a>).
+
+2. Clone the repo
+
+   ```sh
+   git clone https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_Dijkstra
+   ```
+
+3. Run the main script in the root of the folder, script_demo_Dijkstra.m. It puts this repo's folders on the MATLAB path. This repo needs no libraries, so it installs nothing and needs no internet connection.
+
+4. Confirm it works! If the code works, script_demo_Dijkstra starts without errors, then opens a menu of demos in its own window. Click a demo (or type its number) to watch it: it plays as panels, with buttons along the bottom to step back and forward, pause, change speed, and close. Press Enter in the menu to run the next demo not yet shown; close the menu with its cross button or q.
+
+<a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
+
+***
+
+<!-- STRUCTURE OF THE REPO -->
+### Directories
+
+The following are the top level directories within the repository:
+<ul>
+ <li>/DemoScripts folder: The demos, named script_demo_Dijkstra_&lt;topic&gt;, run from the menu of script_demo_Dijkstra. Each has an explanation file, Documents/Documentation_Dijkstra_DemoExplanation_&lt;topic&gt;.md.</li>
+ <li>/Data folder: Small data files, described in README_DATA.md. It holds none yet.</li>
+ <li>/Documents folder: Descriptions of the functionality and usage of the functions and scripts in the repository.</li>
+ <li>/Functions folder: All functions of the library, each with a test script named script_test_&lt;function name&gt;.</li>
+ <li>/Images folder: The images this README and the documents in /Documents use. Rules: Images/README_IMAGES.md.</li>
+ <li>/Installer folder: The installer function that the demo script would use to download libraries, if dependencies.json listed any. It is a verbatim copy of fcn_DebugTools_autoInstallRepos from DebugTools.</li>
+ <li>/LargeData folder: Data files too large for GitHub. Not part of the repo (it is in .gitignore), and not used so far.</li>
+ <li>/Utilities folder: Not part of the repo (it is in .gitignore). Made only by the release check, which installs DebugTools there.</li>
+</ul>
+
+<a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
+
+***
+
+### Dependencies
+
+This repo needs no libraries: its dependencies.json is `[]`, and the functions use only MATLAB itself, with no toolbox.
+
+<a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
+
+***
+
+<!-- FUNCTION DEFINITIONS -->
+## Functions
+
+#### fcn_Dijkstra_calcPointToPointDistances
+
+Gives the straight-line distance between every two points, or `Inf` where a polygon obstacle blocks the line.
+
+```matlab
+p2pdist = fcn_Dijkstra_calcPointToPointDistances(xpoints, ypoints, xvert, yvert, polysplit, accuracy, FigNum=1);
+```
+
+#### fcn_Dijkstra_findShortestPaths
+
+Gives the shortest path, and its length, from the first point to every other point, using Dijkstra's algorithm.
+
+```matlab
+[nodeDist, nodePath, pathCols, searchOrder] = fcn_Dijkstra_findShortestPaths(p2pdist, FigNum=2);
+```
+
+#### fcn_Dijkstra_demoPanels, fcn_Dijkstra_demoMenu, fcn_Dijkstra_demoIcon
+
+Play the demos and show their menu. They are the IVSG template's functions, renamed for this repo, and are not needed for planning.
+
+#### fcn_Dijkstra_paths, fcn_point_to_point_distances
+
+Old names of the first two functions, kept so that older code still runs. See <a href="#code-that-uses-the-old-function-names">Code that uses the old function names</a>.
+
+<a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
+
+***
+
+## Usage
+
+### Plan a path
+
+After script_demo_Dijkstra has run once, this plans a path around one square. It can be copied as it is:
+
+```matlab
+% One obstacle: a square, its corners in order around it
+xvert = [1 2 2 1];
+yvert = [-1 -1 1 1];
+polysplit = [1 4];      % one row per obstacle: its first and last corner
+
+% The points: the start, every corner, the end
+xpoints = [0 xvert 3];
+ypoints = [0 yvert 0];
+
+% Which points can see each other, and how far apart are they?
+accuracy = 0.01;        % test each line at steps of 1/100 of its length
+p2pdist = fcn_Dijkstra_calcPointToPointDistances(xpoints, ypoints, xvert, yvert, polysplit, accuracy);
+
+% The shortest path from the start to the end
+[nodeDist, nodePath, pathCols] = fcn_Dijkstra_findShortestPaths(p2pdist);
+if isinf(nodeDist(end))
+    disp('There is no way to the end');
+else
+    pathToEnd = nodePath(end,1:pathCols(end));
+    fprintf('Length %.2f, through points %s\n', nodeDist(end), mat2str(pathToEnd));
+end
+```
+
+It prints `Length 3.83, through points [1 2 3 6]`.
+
+Any unit may be used, as long as all inputs use the same one. A thin obstacle can be missed if `accuracy` is too large: keep it below the thinnest obstacle divided by the longest line (demo 6).
+
+<a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
+
+***
+
+### Demos
+
+| Demo | Shows | Explanation |
+|---|---|---|
+| 1 | The shortest paths on a small graph, node by node | [smallGraph](Documents/Documentation_Dijkstra_DemoExplanation_smallGraph.md) |
+| 2 | A path around polygon obstacles | [aroundObstacles](Documents/Documentation_Dijkstra_DemoExplanation_aroundObstacles.md) |
+| 3 | One-way lines: the way there and the way back differ | [oneWayLines](Documents/Documentation_Dijkstra_DemoExplanation_oneWayLines.md) |
+| 4 | A goal that cannot be reached | [unreachableGoal](Documents/Documentation_Dijkstra_DemoExplanation_unreachableGoal.md) |
+| 5 | The search spreading over a larger map, as an animation | [searchSpreads](Documents/Documentation_Dijkstra_DemoExplanation_searchSpreads.md) |
+| 6 | A coarse step that misses an obstacle | [stepSize](Documents/Documentation_Dijkstra_DemoExplanation_stepSize.md) |
+
+<a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
+
+***
+
+### General Usage
+
+Each of the functions has an associated test script, using the convention
+
+```matlab
+script_test_fcn_fcnname
+```
+
+where fcnname is the function name as listed above.
+
+As well, each of the functions includes a well-documented header that explains inputs and outputs. These are supported by MATLAB's help style so that one can type:
+
+```matlab
+help fcn_fcnname
+```
+
+for any function to view function details.
+
+<a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
+
+***
+
+### Calling Convention: Required Inputs, Then Name=Value Options
+
+Required inputs are given in order. Optional inputs are given as Name=Value pairs after the required inputs, in any order. Any option that is not given takes its default. For example:
+
+```matlab
+nodeDist = fcn_Dijkstra_findShortestPaths(p2pdist, NodeXY=[xpoints' ypoints'], FigNum=1);
+```
+
+FigNum draws the result in that figure. Passing FigNum=-1 runs a function in fast mode: input checks, debugging, and plotting are skipped. Input checks can also be turned off for every function by setting two environment variables. Note that script_demo_Dijkstra sets MATLABFLAG_DIJKSTRA_FLAG_CHECK_INPUTS to "1" when it starts, so set these after running it:
+
+```matlab
+setenv("MATLABFLAG_DIJKSTRA_FLAG_CHECK_INPUTS","0");
+setenv("MATLABFLAG_DIJKSTRA_FLAG_DO_DEBUG","0");
+```
+
+<a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
+
+***
+
+### Code that uses the old function names
+
+| Old name | New name |
+|---|---|
+| fcn_Dijkstra_paths | fcn_Dijkstra_findShortestPaths |
+| fcn_point_to_point_distances | fcn_Dijkstra_calcPointToPointDistances |
+
+The old names still work, and give a warning that names the new one. The lines MATLAB prints under the warning show which line of your code to change. The inputs are the same. One output differs: for a point that cannot be reached, the new function gives an empty path, where the old name still gives the path `1`.
+
+The old names will be removed in a later release. To hide the warning until then:
+
+```matlab
+warning('off','Dijkstra:deprecatedName');
+```
+
+<a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
+
+***
+
+## License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+<a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
+
+***
+
+## Release notes
+
+Releases are listed newest first. Each release's full notes are cut from the demo script's revision history at release time.
+
+(No release yet. The changes since the first version are in the revision history at the top of script_demo_Dijkstra.m.)
+
+<a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
+
+***
+
+<!-- CONTACT -->
+## Contact
+
+Sean Brennan - [sbrennan@psu.edu](mailto:sbrennan@psu.edu)
+
+Project Link: [https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_Dijkstra](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_Dijkstra)
+
+<a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
+
+***
