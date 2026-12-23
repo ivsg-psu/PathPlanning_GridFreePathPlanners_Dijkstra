@@ -1,5 +1,5 @@
 # Work queue: Dijkstra   (updated 2026-12-23)
-Next IDs: Q005 · S001 · W004 · D002 · T001 · B001 · L001 · R001
+Next IDs: Q005 · S001 · W005 · D002 · T001 · B001 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -91,5 +91,6 @@ Next IDs: Q005 · S001 · W004 · D002 · T001 · B001 · L001 · R001
 *Longer records of cards, by ID, when a card would grow too long.*
 
 ## Finished (newest first)
+- 2026-12-23 W004 Answered REQ_BoundedAStar_W005 by reading only: this repo calls no function of another path-planning repo, and asks for none; no code changed.
 - 2026-12-23 `CLAUDE.md` and the records filled in from the repo (skill bc-setup, BC003).
 - 2026-12-23 Project set up from Claude_BrennanStarterKit (core, matlab).
