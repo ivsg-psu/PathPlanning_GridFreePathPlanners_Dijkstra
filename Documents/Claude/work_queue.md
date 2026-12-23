@@ -35,7 +35,6 @@ Next IDs: Q005 · S001 · W005 · D003 · T001 · B003 · L001 · R001
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
-- **Merge** of branch `claude/2026-12-23-kit-add` into `main`: the kit files, the two bug fixes (W001, W002) and their tests.
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - **Q001** Which repos call the Dijkstra repo's two functions, `fcn_Dijkstra_paths` and `fcn_point_to_point_distances`? (A) None that Sean knows of: Claude may rename them during the template work. (B) Some do: Sean names them, and Claude lists every call before a rename. (C) Not sure: the names stay as they are.
@@ -61,6 +60,7 @@ Next IDs: Q005 · S001 · W005 · D003 · T001 · B003 · L001 · R001
 - **Before and after both fixes:** 300 random maps with steps that divide 1 evenly gave the same 57,145 matrix entries and the same paths (scripts `claudeRun_before.m` and `claudeRun_after.m` in Claude's work folder, `scratch`).
 
 ## Finished (newest first)
+- 2026-12-23 Sean merged `claude/2026-12-23-kit-add` into `main` (pull request 1, 26bc682): the kit files, W001, W002 and W004. Checked after a fetch: `main` and the branch hold the same files.
 - 2026-12-23 W001 `fcn_Dijkstra_paths` handles one-way matrices and unreachable nodes (B001; see Item notes).
 - 2026-12-23 W002 `fcn_point_to_point_distances` handles steps that do not divide 1 evenly (B002; see Item notes).
 - 2026-12-23 W004 Answered REQ_BoundedAStar_W005 by reading only: this repo calls no function of another path-planning repo, and asks for none; no code changed.
