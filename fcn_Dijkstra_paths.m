@@ -8,22 +8,27 @@ function [nodeDist,nodePath,pathCols] = fcn_Dijkstra_paths(p2pdist)
 % nodePath - path for minimum distance from node 1 to any other node
 % pathCols - number of nodes in each path
 
+% A node that cannot be reached has nodeDist = Inf. Its nodePath is still 1
+% and its pathCols is still 1, so check nodeDist before using a path.
+
+% REVISION HISTORY:
+%
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Dijkstra_paths
+%   % * Fixed bug B001: a node that lines enter but none leave was skipped, so
+%   %   one-way distances could give a wrong Inf
+%   % * The search now stops when no reachable node is left, instead of
+%   %   repeating up to a limit and printing 'loopBreaker'
+
 
 sptSet = 1; % the shortest path tree always starts having node 1
 nodeDist = ones(length(p2pdist),1)*Inf; % start all distances at infinity
 nodeDist(1) = 0; % node 1 is a distance of 0 from node 1
 nodePath = ones(length(p2pdist),1); % all paths start at node 1
 pathCols = nodePath; % each path starts with 1 column
-loopBreaker = 0; % variable to break out of an endless loop
 endNodes = zeros(1,length(p2pdist)); % nodes that have found their shortest distance
 
-inner_points = 0;
-for row = 1:length(p2pdist)
-    if min(p2pdist(row,(p2pdist(row,:)~=0))) == Inf
-        inner_points = inner_points+1;
-    end
-end
-while length(sptSet) < length(p2pdist)-inner_points % while there are still points that haven't had their shortest distance found
+while length(sptSet) < length(p2pdist) % while there are still points that haven't had their shortest distance found
     lowDist = inf; % the lowest distance starts at infinity
     lowNode = []; % there is no lowest distance node yet
     for nextNode = 1:length(p2pdist) % check all possible nodes
@@ -55,10 +60,8 @@ while length(sptSet) < length(p2pdist)-inner_points % while there are still poin
             end
         end
     end
-    sptSet = [sptSet lowNode]; % add the lowest node to the shortest path tree
-    loopBreaker = loopBreaker+1; % add 1 to the loopBreaker iteration
-    if loopBreaker > length(p2pdist)*2 % check if limit exceded
-        disp('loopBreaker') % print issue to the command window
-        break % break from for loop
+    if isempty(lowNode) % none of the remaining nodes can be reached
+        break % stop the search; their distances stay at infinity
     end
+    sptSet = [sptSet lowNode]; % add the lowest node to the shortest path tree
 end

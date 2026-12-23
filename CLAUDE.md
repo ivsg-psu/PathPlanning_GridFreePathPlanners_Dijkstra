@@ -26,34 +26,33 @@
 - Using the Claude app instead of Claude Code: paste `Documents/Claude/claude_app_project_instructions.md` into the app project's instructions.
 
 ## Commands
-- Demo and test suite: none in the repo (W003) (from the file list, `git ls-files`).
-- The two functions in order, not run by Claude yet (from fcn_point_to_point_distances.m:1, fcn_Dijkstra_paths.m:1):
+- Tests, with MATLAB's folder at the repo root: `script_test_fcn_Dijkstra_paths`, then `script_test_fcn_point_to_point_distances`; each ends with "ALL CASES PASSED" or stops at the first failure.
+- Demo script: none yet (W003) (from the file list, `git ls-files`).
+- The two functions in order (from fcn_point_to_point_distances.m:1, fcn_Dijkstra_paths.m:1):
   `p2pdist = fcn_point_to_point_distances(xpoints,ypoints,xvert,yvert,polysplit,accuracy);`
   `[nodeDist,nodePath,pathCols] = fcn_Dijkstra_paths(p2pdist);`
 
 ## Layout (only what differs from the profile's standard)
-- Repo root: both functions sit here; there is no `Functions/`, demo script, installer or `Data/` (from the file list, `git ls-files`).
+- Repo root: both functions and their test scripts sit here; there is no `Functions/`, demo script, installer or `Data/` (from the file list, `git ls-files`).
 
 ## Conventions for this repo
-- Units and axes: UNCONFIRMED. The code names only x and y; distances come out in the unit of the inputs (from fcn_point_to_point_distances.m:42). Waiting on Sean (Q002).
-- Node 1 is always the start (from fcn_Dijkstra_paths.m:12).
-- In the distance matrix, `Inf` means "no straight line"; the value in row m, column n is the distance from m to n (from fcn_Dijkstra_paths.m:5).
+- Units and axes: UNCONFIRMED. The code names only x and y; distances come out in the unit of the inputs (from fcn_point_to_point_distances.m:45). Waiting on Sean (Q002).
+- Node 1 is always the start (from fcn_Dijkstra_paths.m:24).
+- In the distance matrix, `Inf` means "no straight line"; the value in row m, column n is the distance from m to n, and may differ from n to m (D002) (from fcn_Dijkstra_paths.m:5).
 - Old names: neither function carries the current form `fcn_Dijkstra_` + verb + noun in full (`fcn_point_to_point_distances` has no repo prefix). Rename only as part of W003, after listing the callers (Q001) (from fcn_point_to_point_distances.m:1).
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- This repo's code calls no other IVSG repo; `inpolygon` is MATLAB's own (from fcn_point_to_point_distances.m:36).
+- This repo's code calls no other IVSG repo; `inpolygon` is MATLAB's own (from fcn_point_to_point_distances.m:39).
 - Repos that call these functions: waiting on Sean (Q001).
 
 ## Glossary
-- `p2pdist`: square matrix of point-to-point distances, `Inf` where a straight line is blocked (from fcn_point_to_point_distances.m:12).
-- `polysplit`: one row per obstacle; its two columns are the first and last index of that obstacle's vertices in `xvert`, `yvert` (from fcn_point_to_point_distances.m:36).
-- `accuracy`: the step used to test a line against obstacles, as a fraction of the line's length (0.01 = 101 points), not a distance (from fcn_point_to_point_distances.m:27).
+- `p2pdist`: square matrix of point-to-point distances, `Inf` where a straight line is blocked (from fcn_point_to_point_distances.m:14).
+- `polysplit`: one row per obstacle; its two columns are the first and last index of that obstacle's vertices in `xvert`, `yvert` (from fcn_point_to_point_distances.m:39).
+- `accuracy`: the step used to test a line against obstacles, as a fraction of the line's length (0.01 = 101 points), not a distance; one that does not divide 1 evenly is made smaller until it does (from fcn_point_to_point_distances.m:29).
 - `nodeDist`, `nodePath`, `pathCols`: per node, the shortest distance from node 1, the nodes on that path (one row per node, zeros at the end), and how many nodes it has (from fcn_Dijkstra_paths.m:7).
 
 ## Gotchas
-- Nothing in the code writes a file; the only side effect is `disp('loopBreaker')` in the command window (from fcn_Dijkstra_paths.m:61).
-- An unreachable node still gets the path `1` and `pathCols` 1; only `nodeDist` = `Inf` shows it cannot be reached (W001) (from fcn_Dijkstra_paths.m:13).
-- A node with no way out is left out of the search, so a one-way matrix can give a wrong `Inf` (W001) (from fcn_Dijkstra_paths.m:22).
-- `accuracy` must divide 1 evenly (0.1, 0.01) (W002) (from fcn_point_to_point_distances.m:25).
-- An obstacle thinner than the test step can be missed: lines are checked only at sampled points (from fcn_point_to_point_distances.m:27).
+- Nothing in the code writes a file or prints to the command window (from a search of both functions).
+- An unreachable node still gets the path `1` and `pathCols` 1; only `nodeDist` = `Inf` shows it cannot be reached (from fcn_Dijkstra_paths.m:27). Left so on purpose until the callers are known (Q001).
+- An obstacle can be missed when the step is coarse: lines are checked only at sampled points, and a point on an obstacle's edge counts as free (from fcn_point_to_point_distances.m:35).
