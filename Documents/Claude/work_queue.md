@@ -1,5 +1,5 @@
 # Work queue: Dijkstra   (updated 2026-12-24)
-Next IDs: Q011 · S001 · W010 · D009 · T002 · B003 · L001 · R001
+Next IDs: Q012 · S001 · W010 · D009 · T002 · B003 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,7 +14,7 @@ Next IDs: Q011 · S001 · W010 · D009 · T002 · B003 · L001 · R001
 - **step size (`accuracy`)**: how far apart the points are at which a line is tested against the obstacles, as a fraction of the line's length.
 
 ## Priorities
-*As of: 2026-12-24 13:53*
+*As of: 2026-12-24 13:55*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 No obstacle can be missed, whatever the step size
@@ -26,11 +26,11 @@ Next IDs: Q011 · S001 · W010 · D009 · T002 · B003 · L001 · R001
 - **How:** Tests first (thin wall, cut corner, along an edge, touching a corner), then compare with the present function on the 300 saved maps. The input `accuracy` would no longer matter, so what becomes of it is Sean's choice.
 - **Then:** Sean reviews the branch.
 - **Next by:** Sean
-- **Next:** Say whether this is wanted.
+- **Next:** Answer Q011.
 - **Sean's part:** Light: one answer, then a review
 - **Duration:** Claude 15 min (estimated), Sean 5 min
-- **Can start:** someday
-- **As of:** 2026-12-23 05:47
+- **Can start:** when Q011 is answered
+- **As of:** 2026-12-24 13:55
 - **ID:** W005
 
 ### #2 The two old function names are gone
@@ -71,7 +71,7 @@ Next IDs: Q011 · S001 · W010 · D009 · T002 · B003 · L001 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- (none)
+- **Q011** (W005) Should Claude replace the test at points in `fcn_Dijkstra_calcPointToPointDistances` by an exact one, so that no obstacle can be missed? (A) Build it: tests first, on a branch Sean reviews; some distances will change where a wall or corner was missed before. (B) Not now: the limit stays, as described in README.md and demo 6.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
