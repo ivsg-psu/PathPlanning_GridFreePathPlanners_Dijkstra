@@ -284,7 +284,36 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 Releases are listed newest first. Each release's full notes are cut from the demo script's revision history at release time.
 
-(No release yet. The changes since the first version are in the revision history at the top of script_demo_Dijkstra.m.)
+### Dijkstra_2026_12_24: first release
+
+Two bug fixes, clearer function names, and a menu of six demos. The planning method itself, first written by Seth Tau (2018+), is the same.
+
+#### Fixed
+
+* **One-way distances.** `fcn_Dijkstra_paths` could give `Inf` for a point that can be reached, when a line led to it but none led away from it. This could only happen when the distance from one point to another differs from the distance back.
+* **Unreachable points.** When some points could not be reached, the search ran on to a limit and printed "loopBreaker". It now stops by itself and prints nothing.
+* **Uneven step sizes.** `fcn_point_to_point_distances` stopped with an error, or left the end of a line untested, when `accuracy` did not divide 1 evenly (0.3, for example).
+
+#### What's new
+
+* **New function names.** `fcn_Dijkstra_findShortestPaths` (was `fcn_Dijkstra_paths`) and `fcn_Dijkstra_calcPointToPointDistances` (was `fcn_point_to_point_distances`). Both check their inputs and can plot their result with `FigNum`.
+* **The order of the search.** `fcn_Dijkstra_findShortestPaths` has a fourth output, `searchOrder`: the points in the order they were settled, nearest first.
+* **Six demos.** Run `script_demo_Dijkstra` for a menu. Each demo has an explanation in `Documents/`.
+* **Documentation.** `Documents/Documentation_Dijkstra_planningMethod.md` explains the method, its assumptions and its limits.
+* **IVSG template release v1.8.** The repo has the standard layout. It needs no other library and no toolbox.
+
+#### How to update
+
+* Replace the old function names with the new ones; the inputs are the same. The old names still work and give a warning that names the new one.
+
+#### What may break
+
+* **A point that cannot be reached** gets an empty path from `fcn_Dijkstra_findShortestPaths` (zeros, and 0 points), where the old function gives the path `1`. The old name still gives the old answer.
+* **The functions moved** from the root folder to `Functions/`. Code that added only the root folder to the MATLAB path must add `Functions/` too.
+
+#### Known limit
+
+* An obstacle thinner than the step between two tested points can be missed, with no warning, and so can a corner that a line only just cuts. Keep `accuracy` below the thinnest obstacle divided by the longest line; demo 6 shows why.
 
 <a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
 

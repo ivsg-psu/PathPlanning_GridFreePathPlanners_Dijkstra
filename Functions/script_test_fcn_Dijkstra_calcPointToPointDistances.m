@@ -104,11 +104,10 @@ assert(~isempty(findobj(figHandle,'Type','axes')));
 close all;
 fprintf(1,'Figure: 2XXXXXX: TEST cases\n');
 
-% The square used in the cases below
+%% TEST case: Steps of 0.25, 0.1 and 0.02 give the same answer as 0.01 here
+% The square obstacle's corners
 xvert = [1 2 2 1];
 yvert = [-1 -1 1 1];
-
-%% TEST case: Steps of 0.25, 0.1 and 0.02 give the same answer as 0.01 here
 figNum = 20001;
 titleString = sprintf('TEST case: Steps of 0.25, 0.1 and 0.02 give the same answer as 0.01 here');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
@@ -141,6 +140,9 @@ figHandles = get(groot, 'Children');
 assert(~any(figHandles==figNum));
 
 %% TEST case: Two obstacles, and column vectors
+% The square obstacle's corners
+xvert = [1 2 2 1];
+yvert = [-1 -1 1 1];
 figNum = 20003;
 titleString = sprintf('TEST case: Two obstacles, and column vectors');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
@@ -158,6 +160,9 @@ assert(isinf(p2pdist(1,2)) && isinf(p2pdist(2,3)) && isinf(p2pdist(1,3)));
 assert(2==numel(findall(figHandle,'Type','patch')));
 
 %% TEST case: Wrong inputs are errors, each with its own ID
+% The square obstacle's corners
+xvert = [1 2 2 1];
+yvert = [-1 -1 1 1];
 figNum = 20004;
 titleString = sprintf('TEST case: Wrong inputs are errors, each with its own ID');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
@@ -208,6 +213,9 @@ close all;
 fprintf(1,'Figure: 8XXXXXX: FAST mode cases\n');
 
 %% Basic example - NO FIGURE
+% The square obstacle's corners
+xvert = [1 2 2 1];
+yvert = [-1 -1 1 1];
 figNum = 80001;
 fprintf(1,'Figure: %.0f: FAST mode, empty figNum\n',figNum);
 figure(figNum); close(figNum);
@@ -220,6 +228,9 @@ figHandles = get(groot, 'Children');
 assert(~any(figHandles==figNum));
 
 %% Basic fast mode - NO FIGURE, FAST MODE
+% The square obstacle's corners
+xvert = [1 2 2 1];
+yvert = [-1 -1 1 1];
 figNum = 80002;
 fprintf(1,'Figure: %.0f: FAST mode, figNum=-1\n',figNum);
 figure(figNum); close(figNum);
@@ -232,6 +243,9 @@ figHandles = get(groot, 'Children');
 assert(~any(figHandles==figNum));
 
 %% Compare speeds of normal mode, checks off by environment variable, and fast mode
+% The square obstacle's corners
+xvert = [1 2 2 1];
+yvert = [-1 -1 1 1];
 figNum = 80003;
 fprintf(1,'Figure: %.0f: FAST mode comparisons\n',figNum);
 figure(figNum);
@@ -307,6 +321,9 @@ fprintf(1,'Average time per call (ms): normal %.3f, checks off by environment va
 % All bug case figures start with the number 9
 
 %% BUG B002: a level line, step 0.3
+% The square obstacle's corners
+xvert = [1 2 2 1];
+yvert = [-1 -1 1 1];
 fprintf(1,'Figure: 90001: BUG B002, a level line, step 0.3\n');
 p2pdist = fcn_Dijkstra_calcPointToPointDistances([0 3],[0 0],xvert,yvert,[1 4],0.3);
 assert(isinf(p2pdist(1,2)));  % through the square
@@ -314,6 +331,9 @@ p2pdist = fcn_Dijkstra_calcPointToPointDistances([0 3],[5 5],xvert,yvert,[1 4],0
 assert(p2pdist(1,2)==3);      % well above the square
 
 %% BUG B002: an upright line, step 0.3
+% The square obstacle's corners
+xvert = [1 2 2 1];
+yvert = [-1 -1 1 1];
 fprintf(1,'Figure: 90002: BUG B002, an upright line, step 0.3\n');
 p2pdist = fcn_Dijkstra_calcPointToPointDistances([1.5 1.5],[-3 3],xvert,yvert,[1 4],0.3);
 assert(isinf(p2pdist(1,2)));  % through the square

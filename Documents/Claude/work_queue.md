@@ -1,5 +1,5 @@
 # Work queue: Dijkstra   (updated 2026-12-24)
-Next IDs: Q010 · S001 · W008 · D008 · T002 · B003 · L001 · R001
+Next IDs: Q010 · S001 · W009 · D008 · T002 · B003 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,23 +14,23 @@ Next IDs: Q010 · S001 · W008 · D008 · T002 · B003 · L001 · R001
 - **step size (`accuracy`)**: how far apart the points are at which a line is tested against the obstacles, as a fraction of the line's length.
 
 ## Priorities
-*As of: 2026-12-24 03:12*
+*As of: 2026-12-24 03:24*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The repo has a first release on GitHub
-*The template work, the demos and the two bug fixes are on main, and Sean has judged the demos good. The repo has never had a release.*
+*Sean asked for it on 2026-12-24. The release check passes, and the notes are in README.md on the branch `claude/2026-12-24-after-merge`. The repo has never had a release.*
 - **Status:** Now
 - **Goal:** G2
-- **What:** Publish a first release, with notes written for the people who use the code.
+- **What:** Publish a first release, `Dijkstra_2026_12_24`, with notes written for the people who use the code.
 - **Why:** IVSG installers fetch the latest release of a library, not `main`. Until there is one, other repos cannot install this one that way, and never see the warning about the old function names.
 - **How:** README.md of the Templates repo, "Making a release": run the release check, move the notes from the header of `script_demo_Dijkstra.m` into README.md, merge, publish.
 - **Then:** The time starts after which the old names can go (W006).
 - **Next by:** Sean
-- **Next:** Say whether to prepare the release.
-- **Sean's part:** Light: one answer, then one merge and the release itself
-- **Duration:** Claude 10 min (estimated), Sean 10 min (estimated)
+- **Next:** Merge the branch, then publish the release from `main` with the notes Claude posted in the chat (the same text is in README.md, "Release notes").
+- **Sean's part:** Light: one merge and the release itself
+- **Duration:** Sean 5 min (estimated)
 - **Can start:** now
-- **As of:** 2026-12-24 03:12
+- **As of:** 2026-12-24 03:24
 - **ID:** W007
 
 ### #2 No obstacle can be missed, whatever the step size
@@ -65,6 +65,23 @@ Next IDs: Q010 · S001 · W008 · D008 · T002 · B003 · L001 · R001
 - **Waits on:** a first release (W007), and time for callers to see the warning
 - **As of:** 2026-12-24 03:12
 - **ID:** W006
+
+### #4 The demo player's test passes section by section too
+*One section of `script_test_fcn_Dijkstra_demoPanels` (figure 20018) fails when it runs in a fresh hidden MATLAB, and passes when the whole script runs. The Templates repo's original does the same.*
+- **Status:** Blocked
+- **Goal:** G2
+- **What:** Take over the corrected test script from the Templates repo, once there is one.
+- **Why:** The release check runs test scripts section by section, so it will meet this failure. The demos are not affected: it needs a small figure and a plot with its own title, and no demo here has one.
+- **How:** Request REQ_Dijkstra_W008 in the Templates mailbox; then copy the newer file, renamed for this repo.
+- **Then:** Claude reruns the test and closes this card.
+- **Next by:** Templates
+- **Next:** Answer the request.
+- **Sean's part:** Unattended: nothing
+- **Duration:** Claude 5 min (estimated)
+- **Can start:** when Templates answers
+- **Waits on:** Templates (REQ_Dijkstra_W008)
+- **As of:** 2026-12-24 03:24
+- **ID:** W008
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
