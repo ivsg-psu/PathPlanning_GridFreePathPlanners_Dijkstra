@@ -33,7 +33,7 @@ Two steps:
 ```
 % xpoints, ypoints: the start, then every corner, then the end
 % polysplit: one row per obstacle, its first and last corner in xvert, yvert
-p2pdist = fcn_Dijkstra_calcPointToPointDistances(xpoints, ypoints, xvert, yvert, polysplit, 0.01);
+p2pdist = fcn_Dijkstra_calcPointToPointDistances(xpoints, ypoints, xvert, yvert, polysplit);
 [nodeDist, nodePath, pathCols] = fcn_Dijkstra_findShortestPaths(p2pdist);
 pathToEnd = nodePath(end,1:pathCols(end));
 ```

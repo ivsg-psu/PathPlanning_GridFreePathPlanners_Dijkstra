@@ -29,6 +29,20 @@
 % - First release: two bug fixes, new function names, a menu of six demos,
 %   % and IVSG template release v1.8; see README.md, "Release notes",
 %   % release Dijkstra_2026_12_24
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% (release in progress)
+% - In fcn_Dijkstra_calcPointToPointDistances
+%   % * No obstacle can be missed: the places where a line crosses an
+%   %   obstacle's edges are calculated, instead of testing points along the
+%   %   line. Some distances change to Inf, and some paths become longer,
+%   %   where a thin obstacle or a cut corner was missed before
+%   % * Fixed: a line that runs along a slanted edge and past its end could
+%   %   be blocked by a rounding error
+%   % * The input accuracy is no longer used. It may be left out, and older
+%   %   code that gives it still runs
+% - In script_demo_Dijkstra_exactCrossings
+%   % * Demo 6, rewritten and renamed from script_demo_Dijkstra_stepSize
 
 % TO-DO:
 %
@@ -164,7 +178,7 @@ demoList = {
 	'script_demo_Dijkstra_oneWayLines',     'One-way lines change the way there and the way back',    'about 15 s';
 	'script_demo_Dijkstra_unreachableGoal', 'Recognize a goal that cannot be reached',                'about 15 s';
 	'script_demo_Dijkstra_searchSpreads',   'Watch the search spread over a larger map',              'about 25 s';
-	'script_demo_Dijkstra_stepSize',        'See a coarse step miss an obstacle',                     'about 20 s';
+	'script_demo_Dijkstra_exactCrossings',  'See how a thin wall is never missed',                    'about 20 s';
 	};
 
 if flagShowDemoMenu

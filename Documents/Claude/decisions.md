@@ -52,3 +52,9 @@ Affects: DemoScripts/, the two functions' headers.
 The GitHub repo is public: "Visibility was changed to public."  ← Q010
 Why: not given; Q010 asked it so that other IVSG repos can install this one.
 Affects: W009, W006, everything committed here from now on (Documents/Claude/ included).
+
+## D009 · 2026-12-24 13:57 ET · Sean Brennan
+Build the exact obstacle test: "Let's do all of these cards. Starting with Q011."  ← Q011 A
+Why: a path through a missed wall looks right, and nothing warns (from the question).
+Claude's default, open to change at the review: the input `accuracy` keeps its place but is not used, so that older calls still run.
+Affects: W005, fcn_Dijkstra_calcPointToPointDistances.m, demo 6.

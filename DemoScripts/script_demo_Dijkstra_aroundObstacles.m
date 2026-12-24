@@ -26,6 +26,9 @@
 %
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of the script
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Left out the input accuracy, which is no longer used
 
 % TO-DO:
 %
@@ -76,9 +79,8 @@ polysplit = [lastVertex-numVertices+1, lastVertex];
 pointXY = [startXY; vertexXY; endXY];
 numPoints = size(pointXY,1);
 
-% Step 1: the distance between every two points that can see each other,
-% testing each line at steps of 1/100 of its length
-p2pdist = fcn_Dijkstra_calcPointToPointDistances(pointXY(:,1), pointXY(:,2), vertexXY(:,1), vertexXY(:,2), polysplit, 0.01);
+% Step 1: the distance between every two points that can see each other
+p2pdist = fcn_Dijkstra_calcPointToPointDistances(pointXY(:,1), pointXY(:,2), vertexXY(:,1), vertexXY(:,2), polysplit);
 
 % Step 2: the shortest path from the start to every point
 [nodeDist, nodePath, pathCols] = fcn_Dijkstra_findShortestPaths(p2pdist);

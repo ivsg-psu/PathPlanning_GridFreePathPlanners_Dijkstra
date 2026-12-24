@@ -26,6 +26,9 @@
 %
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of the script
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Left out the input accuracy, which is no longer used
 
 % TO-DO:
 %
@@ -123,7 +126,7 @@ polysplit = [lastVertex-numVertices+1, lastVertex];
 mapData.PointXY = [startXY; vertexXY; goalXY];
 mapData.Walls = walls;
 mapData.P2pdist = fcn_Dijkstra_calcPointToPointDistances(mapData.PointXY(:,1), mapData.PointXY(:,2), ...
-	vertexXY(:,1), vertexXY(:,2), polysplit, 0.01);
+	vertexXY(:,1), vertexXY(:,2), polysplit);
 [mapData.NodeDist, mapData.NodePath, mapData.PathCols, mapData.SearchOrder] = fcn_Dijkstra_findShortestPaths(mapData.P2pdist);
 end % Ends fcn_INTERNAL_planPath
 

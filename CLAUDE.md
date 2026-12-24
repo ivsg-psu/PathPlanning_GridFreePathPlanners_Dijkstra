@@ -50,12 +50,12 @@
 ## Glossary
 - `p2pdist`: square matrix of point-to-point distances, `Inf` where a straight line is blocked.
 - `polysplit`: one row per obstacle; its two columns are the first and last position of that obstacle's corners in `xvert`, `yvert`.
-- `accuracy`: the step used to test a line against obstacles, as a fraction of the line's length (0.01 = 101 points), not a distance.
+- `accuracy`: old sixth input of `fcn_Dijkstra_calcPointToPointDistances`, not used since 2026-12-24 (W005); kept in place so that older calls still run.
 - `nodeDist`, `nodePath`, `pathCols`: per node, the shortest distance from node 1, the nodes on that path (one row per node, zeros at the end), and how many nodes it has.
 - settled: a node whose shortest distance is final; `searchOrder` lists them in that order.
 
 ## Gotchas
 - `fcn_Dijkstra_paths` and `fcn_point_to_point_distances` are only the old names: they warn (`Dijkstra:deprecatedName`), then call the new functions (D005). Change the new ones, never these.
 - An unreachable node has an empty path (zeros, `pathCols` 0); the old name `fcn_Dijkstra_paths` still gives the path `1` (D006).
-- An obstacle, or a cut corner, can be missed when the step is coarse, with no warning: lines are tested only at points, and a point on an edge counts as free (demo 6; W005).
+- Lines are tested exactly since 2026-12-24 (W005). To check them with `inpolygon`, leave out the obstacle's own edges: rounding puts some points of a slanted edge "inside". A line along an edge is free.
 - Running the demo menu writes `Data/answersSoFar_Dijkstra_demo.mat` (git-ignored); runs with answers in advance do not.

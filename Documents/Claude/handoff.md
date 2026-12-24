@@ -1,10 +1,10 @@
-# Handoff — 2026-12-24 13:53 ET
-Was doing: W007 and W009, the first release, Dijkstra_2026_12_24: published, and the GitHub repo is public (D008). Both checked without a sign-in.
-Files touched (uncommitted): none once the records commit on claude/2026-12-24-after-release is made (git log shows it)
+# Handoff — 2026-12-24 14:55 ET
+Was doing: W005, the exact obstacle test: built, tested, committed on claude/2026-12-24-after-release; waiting for Sean's look at demo 6 (T002) and the merge.
+Files touched (uncommitted): none once the W005 commit is made (git log shows it)
 Running now: nothing
-Next step: none that Claude can start alone. W005 starts if Sean wants it; W008 when Templates answers.
-Open questions: Q011
-Waiting on the user: Q011 (W005, exact obstacle test, wanted or not); W006 (when to remove the old names). Waiting on Templates: REQ_Dijkstra_W008.
-Gotchas found this session: this repo is public, so everything committed is too, Documents/Claude/ included. `Utilities\` now exists here (DebugTools, git-ignored), so Claude's claudeRun_mainA to _mainC stop on their "nothing installed" assertion; that is not a fault of the demo.
+Next step: after the merge, `git fetch origin`, check main, start a new branch, move T002 to Finished. Then ask whether to publish a next release: installers get W005 only that way.
+Open questions: none
+Waiting on the user: T002 and the merge; W006 (when to remove the old names). Waiting on Templates: REQ_Dijkstra_W008. Waiting on the Kit: REQ_Dijkstra_W010 (L001).
+Gotchas found this session: L001: never search other repos or use the `gh` tool from here; questions about other repos' code go to RepoCensus. This repo is public, so everything committed is too, Documents/Claude/ included. `Utilities\` exists here (DebugTools, git-ignored).
 Commit message ready: none pending
-Context not carried over: none. Claude's hidden checks are in Project_Dijkstra\scratch; claudeRun_releaseState asks GitHub, without a sign-in, what an installer would see.
+Context not carried over: none. Claude's hidden checks are in Project_Dijkstra\scratch; claudeOld_calcAtPoints.m there is the old test at points, kept for comparison.

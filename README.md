@@ -136,8 +136,10 @@ This repo needs no libraries: its dependencies.json is `[]`, and the functions u
 Gives the straight-line distance between every two points, or `Inf` where a polygon obstacle blocks the line.
 
 ```matlab
-p2pdist = fcn_Dijkstra_calcPointToPointDistances(xpoints, ypoints, xvert, yvert, polysplit, accuracy, FigNum=1);
+p2pdist = fcn_Dijkstra_calcPointToPointDistances(xpoints, ypoints, xvert, yvert, polysplit, FigNum=1);
 ```
+
+Older code also gives a sixth input, `accuracy`. It is no longer used, and may stay or be left out.
 
 #### fcn_Dijkstra_findShortestPaths
 
@@ -176,8 +178,7 @@ xpoints = [0 xvert 3];
 ypoints = [0 yvert 0];
 
 % Which points can see each other, and how far apart are they?
-accuracy = 0.01;        % test each line at steps of 1/100 of its length
-p2pdist = fcn_Dijkstra_calcPointToPointDistances(xpoints, ypoints, xvert, yvert, polysplit, accuracy);
+p2pdist = fcn_Dijkstra_calcPointToPointDistances(xpoints, ypoints, xvert, yvert, polysplit);
 
 % The shortest path from the start to the end
 [nodeDist, nodePath, pathCols] = fcn_Dijkstra_findShortestPaths(p2pdist);
@@ -191,7 +192,7 @@ end
 
 It prints `Length 3.83, through points [1 2 3 6]`.
 
-Any unit may be used, as long as all inputs use the same one. A thin obstacle can be missed if `accuracy` is too large: keep it below the thinnest obstacle divided by the longest line (demo 6).
+Any unit may be used, as long as all inputs use the same one. An obstacle blocks a line however thin it is (demo 6); a line along its edge, or touching a corner, is free.
 
 <a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
 
@@ -206,7 +207,7 @@ Any unit may be used, as long as all inputs use the same one. A thin obstacle ca
 | 3 | One-way lines: the way there and the way back differ | [oneWayLines](Documents/Documentation_Dijkstra_DemoExplanation_oneWayLines.md) |
 | 4 | A goal that cannot be reached | [unreachableGoal](Documents/Documentation_Dijkstra_DemoExplanation_unreachableGoal.md) |
 | 5 | The search spreading over a larger map, as an animation | [searchSpreads](Documents/Documentation_Dijkstra_DemoExplanation_searchSpreads.md) |
-| 6 | A coarse step that misses an obstacle | [stepSize](Documents/Documentation_Dijkstra_DemoExplanation_stepSize.md) |
+| 6 | Why a thin wall is never missed | [exactCrossings](Documents/Documentation_Dijkstra_DemoExplanation_exactCrossings.md) |
 
 <a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
 
