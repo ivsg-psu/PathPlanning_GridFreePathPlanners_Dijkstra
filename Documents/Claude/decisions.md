@@ -22,3 +22,28 @@ Affects: CLAUDE.md, .claude/, Documents/Claude/.
 Source: clicked in the Kit's chat (its Q299 A) and relayed to this session by the Kit's session; not seen in this chat.
 Why: not given in the relay.
 Affects: W001, W002, B001, B002, G1, G2.
+
+## D003 · 2026-12-23 05:08 to about 05:14 ET · Sean Brennan
+"please make sure repo format is matched to latest template (current format is not matched well now)", with a demo menu, demos, documentation, README and cards, done unattended; then the change list approved, all seven items.  ← Q004 A (template half), Q009 A
+Why: "current format is not matched well now".
+Affects: W003, the whole repo.
+
+## D004 · 2026-12-23 about 05:12 ET · Sean Brennan
+Units: any consistent unit; x and y in a plane.  ← Q002 A
+Why: not given.
+Affects: function headers, README.md, CLAUDE.md, planningMethod.md.
+
+## D005 · 2026-12-23 about 05:11 ET · Sean Brennan
+The functions are renamed, and the old names stay as forwarders: "(A) but give deprecation warnings within the wrapping functions so that it is not a silent fail."  ← Q005 A, and Q001 ("Not sure, but if you need to know, ask Kit and RepoCensus")
+Why: callers in other repos are not known; nothing should stop working, and nothing should go unnoticed.
+Affects: fcn_Dijkstra_paths.m, fcn_point_to_point_distances.m, W006, style_exceptions.md.
+
+## D006 · 2026-12-23 about 05:11 ET · Sean Brennan
+A node that cannot be reached gets an empty path (zeros, 0 nodes). The old name keeps the old answer.  ← Q006 A
+Why: the old answer, path 1, looks like a real path.
+Affects: fcn_Dijkstra_findShortestPaths.m, demo 4.
+
+## D007 · 2026-12-23 about 05:12 ET · Sean Brennan
+All six demos; and the functions' headers name Seth Tau (2018+) as the original author.  ← Q007 A, Q008 A
+Why: not given.
+Affects: DemoScripts/, the two functions' headers.
