@@ -1,5 +1,5 @@
 # Work queue: Dijkstra   (updated 2026-12-24)
-Next IDs: Q014 · S001 · W012 · D010 · T003 · B003 · L003 · R001
+Next IDs: Q016 · S001 · W013 · D011 · T003 · B003 · L004 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -13,7 +13,7 @@ Next IDs: Q014 · S001 · W012 · D010 · T003 · B003 · L003 · R001
 - **the old names**: `fcn_Dijkstra_paths` and `fcn_point_to_point_distances`, which now only warn and call the two functions above.
 
 ## Priorities
-*As of: 2026-12-24 18:22*
+*As of: 2026-12-24 18:42*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The rewritten demo 6 looks right on screen, and the exact obstacle test is on main
@@ -32,24 +32,7 @@ Next IDs: Q014 · S001 · W012 · D010 · T003 · B003 · L003 · R001
 - **As of:** 2026-12-24 14:55
 - **ID:** T002
 
-### #2 The obstacle test is compared with the Path library's own tool
-*Sean, 2026-12-24 15:01: the Path library has a tool for exactly this, "that function went through a lot of testing and bug fixes." W005 was written from scratch, without looking there first.*
-- **Status:** Waiting
-- **Goal:** G1
-- **What:** The comparison is done (Item notes); keep one: the library's function for the crossing points, or this repo's own.
-- **Why:** Two versions of one calculation in two repos are two places for bugs. Against that: using the library gives this repo its first dependency.
-- **How:** Both ran on the same edge cases and random maps. They agree wherever the library's hits are used only as crossing points; the library does not say whether a line is inside.
-- **Then:** With (A), this card closes. With (B), Claude switches the crossing step, adds the dependency and reruns all tests.
-- **Next by:** Sean
-- **Next:** Answer Q013.
-- **Sean's part:** Light: one choice
-- **Duration:** Sean 2 min; with (B), Claude 15 min (estimated)
-- **Can start:** when Q013 is answered
-- **Waits on:** Q013
-- **As of:** 2026-12-24 18:22
-- **ID:** W011
-
-### #3 The two old function names are gone
+### #2 The two old function names are gone
 *They stay for now so that code in other repos keeps running, and give a deprecation warning each time.*
 - **Status:** Blocked
 - **Goal:** G1
@@ -66,7 +49,7 @@ Next IDs: Q014 · S001 · W012 · D010 · T003 · B003 · L003 · R001
 - **As of:** 2026-12-24 13:53
 - **ID:** W006
 
-### #4 The demo player's test passes section by section too
+### #3 The demo player's test passes section by section too
 *One section of `script_test_fcn_Dijkstra_demoPanels` (figure 20018) fails when it runs in a fresh hidden MATLAB, and passes when the whole script runs. The Templates repo's original does the same.*
 - **Status:** Blocked
 - **Goal:** G2
@@ -83,7 +66,7 @@ Next IDs: Q014 · S001 · W012 · D010 · T003 · B003 · L003 · R001
 - **As of:** 2026-12-24 03:24
 - **ID:** W008
 
-### #5 Claude cannot search other repos from this one
+### #4 Claude cannot search other repos from this one
 *On 2026-12-24 Claude searched other repos on GitHub without asking (L001). Sean stopped it.*
 - **Status:** Blocked
 - **Goal:** G2
@@ -100,11 +83,29 @@ Next IDs: Q014 · S001 · W012 · D010 · T003 · B003 · L003 · R001
 - **As of:** 2026-12-24 14:51
 - **ID:** W010
 
+### #5 Bug fixes in the Path library's crossing tool are checked every 6 months
+*This repo keeps its own calculation of where a line crosses an obstacle (D010), so a fix in the Path library does not arrive here by itself.*
+- **Status:** Someday
+- **Goal:** G1
+- **What:** Read the newer entries in the revision history of the Path library's `fcn_Path_findSensorHitOnWall`, and test here for the same bugs.
+- **Why:** Sean, 2026-12-24 18:42: "to make sure there's no bug fixes in Path that might pass into Dijkstra also."
+- **How:** The steps and the log are in README.md, "Check the Path library every 6 months". Folder on this computer: `CLAUDE.local.md`.
+- **Then:** Claude adds a row to the README's log and moves the date 6 months on; this card stays.
+- **Next by:** Claude
+- **Next:** Do the check in June 2027.
+- **Sean's part:** Unattended: nothing, unless a fix is needed
+- **Duration:** Claude 5 min (estimated)
+- **Can start:** 2027-06-24
+- **Waits on:** the date
+- **As of:** 2026-12-24 18:42
+- **ID:** W012
+
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q013** (W011; follows Q012, answered A, "Compare first", 2026-12-24 17:36) The Path library's `fcn_Path_findSensorHitOnWall` and this repo's own code find the same crossing points. Which should `fcn_Dijkstra_calcPointToPointDistances` use? (A) Keep this repo's own: no dependency. (B) Use the library's for the crossing points: this repo's test for "inside" stays, and this repo then installs the Path library.
+- **Q014** (T002) Is demo 6, played from `script_demo_Dijkstra`, right as it is: the story, panel 4 with its two red circles, and the pace? (A) Yes: T002 is passed. (B) Something to change: Sean says what. (C) Not looked at yet.
+- **Q015** (W006) When may the two old function names, `fcn_Dijkstra_paths` and `fcn_point_to_point_distances`, be removed? They have given a warning since release `Dijkstra_2026_12_24`. (A) After 6 months, together with the Path library check of June 2027. (B) At the next release. (C) Never: they stay, with the warning.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -118,6 +119,7 @@ Next IDs: Q014 · S001 · W012 · D010 · T003 · B003 · L003 · R001
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
 - **L001** (Sean, 2026-12-24 14:51) "This violates the intent of so many rules that we'll need to think of a way to prevent this." Claude had searched other repos on GitHub without asking. What an account can reach is not permission to reach it; questions about other repos' code go to RepoCensus. → proposed layer: global, with a settings rule or hook (W010)
 - **L002** (Sean, 2026-12-24 15:01) "avoid dotted lines in all demos" → proposed layer: skill (Templates' demo rules); in this repo's CLAUDE.md already. Claude also counts dashed lines.
+- **L003** (Sean, 2026-12-24 18:42) "Please push questions with Q panels so that Sean can answer "other" with textboxes." → proposed layer: global. Q012 and Q013 were asked in the message with two buttons in the next-step box, which has no text box; every question goes out with the question tool (`AskUserQuestion`).
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
@@ -139,6 +141,7 @@ Next IDs: Q014 · S001 · W012 · D010 · T003 · B003 · L003 · R001
   Any hit is not enough because the planner's lines start and end on corners: touching counts as a hit, and with a negative tolerance a line from corner to corner through an obstacle has none. The same maps moved to map-sized coordinates (4,500 km from zero) give the same counts, except that the first and last rows both miss one line, 8 micrometers deep, about the size of the rounding allowance there. Not compared: obstacles with inward corners, beyond the L shape. All hidden, R2025b; the library was only read, never changed.
 
 ## Finished (newest first)
+- 2026-12-24 W011 The obstacle test compared with the Path library's `fcn_Path_findSensorHitOnWall`: same answers. This repo keeps its own (Q013 A, D010); README.md says so, with a check every 6 months (W012; see Item notes).
 - 2026-12-24 W005 Lines are tested exactly against the obstacles, so none can be missed (Q011: "Let's do all of these cards. Starting with Q011."); demo 6 rewritten and renamed exactCrossings (see Item notes).
 - 2026-12-24 W009 The GitHub repo is public (Sean, 13:52; closes Q010), so the installer's lookup finds release `Dijkstra_2026_12_24` without a sign-in. Files, history and pull request commits searched afterwards for passwords, keys, private paths and student data: none found.
 - 2026-12-24 W007 The first release, `Dijkstra_2026_12_24`, published by Sean at 1:43 PM from `main` (0c256d0). Checked on GitHub: a full release, marked latest, with the whole notes. The repo was still private then (W009).

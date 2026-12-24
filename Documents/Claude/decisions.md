@@ -58,3 +58,8 @@ Build the exact obstacle test: "Let's do all of these cards. Starting with Q011.
 Why: a path through a missed wall looks right, and nothing warns (from the question).
 Claude's default, open to change at the review: the input `accuracy` keeps its place but is not used, so that older calls still run.
 Affects: W005, fcn_Dijkstra_calcPointToPointDistances.m, demo 6.
+
+## D010 · 2026-12-24 18:42 ET · Sean Brennan
+This repo keeps its own crossing calculation: "let's use (A) but document clearly in the README that the function was compared to Path's function, and make a reminder there to check periodically (once every 6 months or so) to make sure there's no bug fixes in Path that might pass into Dijkstra also."  ← Q013 A
+Why: the two gave the same answers (W011); the reminder covers the cost, that fixes in the Path library do not arrive here.
+Affects: README.md, W011, W012.

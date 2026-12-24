@@ -39,6 +39,7 @@ IVSG template: README v1.1 (2026-12-12)
         <li><a href="#installation">Installation</a></li>
         <li><a href="#directories">Top-Level Directories</a></li>
         <li><a href="#dependencies">Dependencies</a></li>
+        <li><a href="#check-the-path-library-every-6-months">Check the Path library every 6 months</a></li>
       </ul>
     </li>
     <li><a href="#functions">Functions</a></li>
@@ -123,6 +124,30 @@ The following are the top level directories within the repository:
 ### Dependencies
 
 This repo needs no libraries: its dependencies.json is `[]`, and the functions use only MATLAB itself, with no toolbox.
+
+<a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
+
+***
+
+### Check the Path library every 6 months
+
+**Next check: June 2027.**
+
+`fcn_Dijkstra_calcPointToPointDistances` calculates for itself where a line crosses an obstacle's edges. The Path library ([PathPlanning_PathTools_PathClassLibrary](https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary)) has a function for the same calculation, `fcn_Path_findSensorHitOnWall`, with a longer history of testing and bug fixes. The two were compared on 2026-12-24:
+
+* Both lead to the same free and blocked lines: on all 26,661 lines of 300 random maps, and on 27 special cases, such as thin walls, touched corners, and lines along edges.
+* The Path function gives the places where a line meets a wall. It does not say whether the line goes inside an obstacle, so this repo needs its own test for that either way.
+* This repo therefore keeps its own calculation, and does not need the Path library.
+
+The cost of that choice: **a bug fixed in the Path library is not fixed here by itself.** So about every 6 months:
+
+1. Open `fcn_Path_findSensorHitOnWall.m` in the Path library's `Functions` folder, and read its revision history from the newest entry back to the one in the last row below.
+2. For each bug fix, ask whether `fcn_INTERNAL_isLineBlocked`, at the end of `fcn_Dijkstra_calcPointToPointDistances.m`, could have the same bug. If it could, add a test case for it to `script_test_fcn_Dijkstra_calcPointToPointDistances.m`; if that test fails, fix the function.
+3. Add a row below, and change the date of the next check above.
+
+| Checked | Newest entry in the Path function's revision history | Result |
+|---|---|---|
+| 2026-12-24 | 2025_06_23 | Same answers; nothing to take over |
 
 <a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
 
