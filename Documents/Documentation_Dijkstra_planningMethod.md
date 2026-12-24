@@ -68,7 +68,7 @@ One answer differs: for a node that cannot be reached, `fcn_Dijkstra_paths` stil
 
 ## Tests for the user
 
-- T001, in `Documents/Claude/work_queue.md`: the demo menu and the six demos on screen.
+(none open: T001, the demo menu and the six demos on screen, passed 2026-12-24)
 
 ## Open questions
 
@@ -79,6 +79,7 @@ One answer differs: for a node that cannot be reached, `fcn_Dijkstra_paths` stil
 ## Change log
 
 - 2026-12-23, Claude, for Sean Brennan: wrote this file, with the move to template release v1.8.
+- 2026-12-24 03:11, Sean Brennan, T001 (the demo menu and the six demos on screen), passed: "Good, merging".
 
 ## Sources
 

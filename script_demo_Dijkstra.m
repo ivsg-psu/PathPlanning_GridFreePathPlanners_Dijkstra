@@ -26,21 +26,9 @@
 % "Release notes", and leave one line here in its place.
 %
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - In fcn_Dijkstra_findShortestPaths (was fcn_Dijkstra_paths)
-%   % * One-way distances no longer give a wrong Inf (bug B001)
-%   % * The search stops when no reachable node is left (bug B001)
-%   % * A node that cannot be reached gets an empty path
-%   % * New: input checks, an optional plot, and the order of the search
-% - In fcn_Dijkstra_calcPointToPointDistances (was
-%   fcn_point_to_point_distances)
-%   % * A step that does not divide 1 evenly works, and every line is
-%   %   tested to its end (bug B002)
-%   % * New: input checks and an optional plot
-% - In fcn_Dijkstra_paths and fcn_point_to_point_distances
-%   % * The old names still work, with a deprecation warning
-% - In script_demo_Dijkstra
-%   % * Wrote this script: the repo now follows IVSG template release v1.8,
-%   %   with a menu of six demos
+% - First release: two bug fixes, new function names, a menu of six demos,
+%   % and IVSG template release v1.8; see README.md, "Release notes",
+%   % release Dijkstra_2026_12_24
 
 % TO-DO:
 %

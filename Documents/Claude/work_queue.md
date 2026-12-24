@@ -1,5 +1,5 @@
-# Work queue: Dijkstra   (updated 2026-12-23)
-Next IDs: Q010 · S001 · W007 · D008 · T002 · B003 · L001 · R001
+# Work queue: Dijkstra   (updated 2026-12-24)
+Next IDs: Q010 · S001 · W009 · D008 · T002 · B003 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,24 +14,24 @@ Next IDs: Q010 · S001 · W007 · D008 · T002 · B003 · L001 · R001
 - **step size (`accuracy`)**: how far apart the points are at which a line is tested against the obstacles, as a fraction of the line's length.
 
 ## Priorities
-*As of: 2026-12-23 05:47*
+*As of: 2026-12-24 03:24*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The new demos look right on screen, and the template work is on main
-*The repo was moved to IVSG template v1.8 with six demos, their explanations and a new README. Claude checked them in hidden runs; no one has seen them on a screen yet.*
+### #1 The repo has a first release on GitHub
+*Sean asked for it on 2026-12-24. The release check passes, and the notes are in README.md on the branch `claude/2026-12-24-after-merge`. The repo has never had a release.*
 - **Status:** Now
 - **Goal:** G2
-- **What:** Watch the demo menu and the six demos, judge them, then merge the branch `claude/2026-12-23-after-merge`.
-- **Why:** Hidden runs cannot show whether the pace, the wording and the look are good, or how the menu window and buttons appear.
-- **How:** The steps of T001, under "Tests to run".
-- **Then:** Claude fixes what Sean notes; after the merge, Sean may publish a first release.
+- **What:** Publish a first release, `Dijkstra_2026_12_24`, with notes written for the people who use the code.
+- **Why:** IVSG installers fetch the latest release of a library, not `main`. Until there is one, other repos cannot install this one that way, and never see the warning about the old function names.
+- **How:** README.md of the Templates repo, "Making a release": run the release check, move the notes from the header of `script_demo_Dijkstra.m` into README.md, merge, publish.
+- **Then:** The time starts after which the old names can go (W006).
 - **Next by:** Sean
-- **Next:** Run T001.
-- **Sean's part:** Light: watch six short demos (about 2 minutes of playing), then merge
-- **Duration:** Sean 10 min (estimated)
+- **Next:** Merge the branch, then publish the release from `main` with the notes Claude posted in the chat (the same text is in README.md, "Release notes").
+- **Sean's part:** Light: one merge and the release itself
+- **Duration:** Sean 5 min (estimated)
 - **Can start:** now
-- **As of:** 2026-12-23 05:47
-- **ID:** T001
+- **As of:** 2026-12-24 03:24
+- **ID:** W007
 
 ### #2 No obstacle can be missed, whatever the step size
 *Demo 6 shows the limit: a line is tested only at points, so a thin wall or a cut corner can slip between them, with no warning.*
@@ -62,9 +62,26 @@ Next IDs: Q010 · S001 · W007 · D008 · T002 · B003 · L001 · R001
 - **Sean's part:** Light: one answer
 - **Duration:** Claude 5 min (estimated), Sean 5 min
 - **Can start:** after a release that holds the warnings
-- **Waits on:** a first release, and time for callers to see the warning
-- **As of:** 2026-12-23 05:47
+- **Waits on:** a first release (W007), and time for callers to see the warning
+- **As of:** 2026-12-24 03:12
 - **ID:** W006
+
+### #4 The demo player's test passes section by section too
+*One section of `script_test_fcn_Dijkstra_demoPanels` (figure 20018) fails when it runs in a fresh hidden MATLAB, and passes when the whole script runs. The Templates repo's original does the same.*
+- **Status:** Blocked
+- **Goal:** G2
+- **What:** Take over the corrected test script from the Templates repo, once there is one.
+- **Why:** The release check runs test scripts section by section, so it will meet this failure. The demos are not affected: it needs a small figure and a plot with its own title, and no demo here has one.
+- **How:** Request REQ_Dijkstra_W008 in the Templates mailbox; then copy the newer file, renamed for this repo.
+- **Then:** Claude reruns the test and closes this card.
+- **Next by:** Templates
+- **Next:** Answer the request.
+- **Sean's part:** Unattended: nothing
+- **Duration:** Claude 5 min (estimated)
+- **Can start:** when Templates answers
+- **Waits on:** Templates (REQ_Dijkstra_W008)
+- **As of:** 2026-12-24 03:24
+- **ID:** W008
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -74,11 +91,7 @@ Next IDs: Q010 · S001 · W007 · D008 · T002 · B003 · L001 · R001
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- **T001** The demo menu and the six demos on screen. Code has checked: every demo runs, prints nothing, keeps its plot box still, steps back and forward, and gives the right numbers. Only a person can judge the rest.
-  - Setup: open MATLAB in the repo's folder and type `close all; clear functions; clc; script_demo_Dijkstra`
-  - (A) In the menu, press Enter six times, once after each demo is closed. Is the order of the demos right for a new student?
-  - (B) In each demo: is the pace right, and is each panel's text clear? Demo 1 has the most text; demo 5 is an animation.
-  - (C) Look: is any label on top of a line, or any colour hard to tell apart?
+- (none)
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
@@ -95,7 +108,9 @@ Next IDs: Q010 · S001 · W007 · D008 · T002 · B003 · L001 · R001
 - **W003** (finished 2026-12-23) How it was checked: the bootstrap block and the installer are byte for byte those of Templates (release v1.8); the old names give the answers saved before the bug fixes on 300 of 300 random maps; all 7 test scripts pass; the main demo ran from a clean path with every demo played from the menu; every "Try this" change in the explanation files was run; the README's example was run as printed. All hidden, R2025b.
 
 ## Finished (newest first)
-- 2026-12-23 W003 The repo follows IVSG template release v1.8: layout, bootstrap, demo menu, six demos with explanation files, README, method document; both functions renamed, with input checks and plots (see Item notes). On the branch, not merged yet (T001).
+- 2026-12-24 T001 The demo menu and the six demos on screen (order, pace, wording, look). Sean, 03:11: "Good, merging".
+- 2026-12-24 Sean merged `claude/2026-12-23-after-merge` into `main` (pull request 2, 6df4eb9). Checked after a fetch: `main` and the branch hold the same files.
+- 2026-12-23 W003 The repo follows IVSG template release v1.8: layout, bootstrap, demo menu, six demos with explanation files, README, method document; both functions renamed, with input checks and plots (see Item notes).
 - 2026-12-23 Sean merged `claude/2026-12-23-kit-add` into `main` (pull request 1, 26bc682): the kit files, W001, W002 and W004. Checked after a fetch: `main` and the branch hold the same files.
 - 2026-12-23 W001 `fcn_Dijkstra_paths` handles one-way matrices and unreachable nodes (B001; see Item notes).
 - 2026-12-23 W002 `fcn_point_to_point_distances` handles steps that do not divide 1 evenly (B002; see Item notes).
