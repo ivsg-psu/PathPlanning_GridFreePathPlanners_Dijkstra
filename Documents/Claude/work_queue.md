@@ -1,5 +1,5 @@
 # Work queue: Dijkstra   (updated 2026-12-24)
-Next IDs: Q013 · S001 · W012 · D010 · T003 · B003 · L003 · R001
+Next IDs: Q014 · S001 · W012 · D010 · T003 · B003 · L003 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -13,7 +13,7 @@ Next IDs: Q013 · S001 · W012 · D010 · T003 · B003 · L003 · R001
 - **the old names**: `fcn_Dijkstra_paths` and `fcn_point_to_point_distances`, which now only warn and call the two functions above.
 
 ## Priorities
-*As of: 2026-12-24 15:04*
+*As of: 2026-12-24 18:22*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The rewritten demo 6 looks right on screen, and the exact obstacle test is on main
@@ -36,17 +36,17 @@ Next IDs: Q013 · S001 · W012 · D010 · T003 · B003 · L003 · R001
 *Sean, 2026-12-24 15:01: the Path library has a tool for exactly this, "that function went through a lot of testing and bug fixes." W005 was written from scratch, without looking there first.*
 - **Status:** Waiting
 - **Goal:** G1
-- **What:** Run both on the same lines, then keep one: the library's function, or this repo's own.
+- **What:** The comparison is done (Item notes); keep one: the library's function for the crossing points, or this repo's own.
 - **Why:** Two versions of one calculation in two repos are two places for bugs. Against that: using the library gives this repo its first dependency.
-- **How:** Read the library's function and its tests; run it on the test cases and the 300 random maps of W005, above all on touched corners, lines along edges, and lines that start inside; list every difference.
-- **Then:** Sean chooses, with the differences in hand.
+- **How:** Both ran on the same edge cases and random maps. They agree wherever the library's hits are used only as crossing points; the library does not say whether a line is inside.
+- **Then:** With (A), this card closes. With (B), Claude switches the crossing step, adds the dependency and reruns all tests.
 - **Next by:** Sean
-- **Next:** Answer Q012.
-- **Sean's part:** Light: the library's folder and the function's name, then one choice
-- **Duration:** Claude 15 min (estimated), Sean 5 min
-- **Can start:** when Q012 is answered
-- **Waits on:** Q012
-- **As of:** 2026-12-24 15:04
+- **Next:** Answer Q013.
+- **Sean's part:** Light: one choice
+- **Duration:** Sean 2 min; with (B), Claude 15 min (estimated)
+- **Can start:** when Q013 is answered
+- **Waits on:** Q013
+- **As of:** 2026-12-24 18:22
 - **ID:** W011
 
 ### #3 The two old function names are gone
@@ -70,7 +70,7 @@ Next IDs: Q013 · S001 · W012 · D010 · T003 · B003 · L003 · R001
 *One section of `script_test_fcn_Dijkstra_demoPanels` (figure 20018) fails when it runs in a fresh hidden MATLAB, and passes when the whole script runs. The Templates repo's original does the same.*
 - **Status:** Blocked
 - **Goal:** G2
-- **What:** Take over the corrected test script from the Templates repo, once there is one.
+- **What:** Take over the corrected test script from the Templates repo, once there is one (taken there as Templates W055, 2026-12-24 15:10).
 - **Why:** The release check runs test scripts section by section, so it will meet this failure. The demos are not affected: it needs a small figure and a plot with its own title, and no demo here has one.
 - **How:** Request REQ_Dijkstra_W008 in the Templates mailbox; then copy the newer file, renamed for this repo.
 - **Then:** Claude reruns the test and closes this card.
@@ -104,7 +104,7 @@ Next IDs: Q013 · S001 · W012 · D010 · T003 · B003 · L003 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q012** (W011) The Path library has a tested tool that finds where a line meets a polygon; this repo now has its own. Which should `fcn_Dijkstra_calcPointToPointDistances` use? (A) Compare first: Sean names the library's folder (read only) and the function; Claude runs both on the same lines and reports the differences. (B) Use the library's: this repo then installs the Path library. (C) Keep this repo's own, with no dependency.
+- **Q013** (W011; follows Q012, answered A, "Compare first", 2026-12-24 17:36) The Path library's `fcn_Path_findSensorHitOnWall` and this repo's own code find the same crossing points. Which should `fcn_Dijkstra_calcPointToPointDistances` use? (A) Keep this repo's own: no dependency. (B) Use the library's for the crossing points: this repo's test for "inside" stays, and this repo then installs the Path library.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -126,6 +126,17 @@ Next IDs: Q013 · S001 · W012 · D010 · T003 · B003 · L003 · R001
 - **W003** (finished 2026-12-23) How it was checked: the bootstrap block and the installer are byte for byte those of Templates (release v1.8); the old names give the answers saved before the bug fixes on 300 of 300 random maps; all 7 test scripts pass; the main demo ran from a clean path with every demo played from the menu; every "Try this" change in the explanation files was run; the README's example was run as printed. All hidden, R2025b.
 
 - **W005** (finished 2026-12-24) How it was checked: 7 sections of the new tests failed with the old test at points, and all 25 pass now; the other 6 test scripts pass. On the 300 random maps (26,661 lines) the answers match a separate calculation (clipping each line by the obstacles' edges) on every line. The old test had missed 876 of those lines, and 29 of the 300 start-to-end paths were too short, by up to 1.5 %. It also wrongly blocked a line that runs along a slanted edge and past its end, at 18 of 1000 angles. The new code took 1.05 s for all maps, the old 1.37 s. The other five demos show the same pictures and numbers as before. All hidden, R2025b.
+
+- **W011** (compared 2026-12-24) The Path library's `fcn_Path_findSensorHitOnWall` (which `fcn_Path_findProjectionHitOntoPath` calls) gives the places where a line meets walls; it does not say whether the line goes inside. 27 edge cases with known answers, and the 300 random maps (26,661 lines), judged by a third calculation:
+
+  | How the answer is made | Edge cases wrong | Free lines blocked | Blocked lines missed | Time |
+  |---|---|---|---|---|
+  | This repo's own test | 0 | 0 | 0 | 0.67 s |
+  | Library: any hit blocks | 8 | 12,278 | 0 | 0.32 s |
+  | Library, negative tolerance: any hit blocks | 5 | 0 | 2,874 | 0.33 s |
+  | Library's hits, then this repo's test for "inside" | 0 | 0 | 0 | 1.00 s |
+
+  Any hit is not enough because the planner's lines start and end on corners: touching counts as a hit, and with a negative tolerance a line from corner to corner through an obstacle has none. The same maps moved to map-sized coordinates (4,500 km from zero) give the same counts, except that the first and last rows both miss one line, 8 micrometers deep, about the size of the rounding allowance there. Not compared: obstacles with inward corners, beyond the L shape. All hidden, R2025b; the library was only read, never changed.
 
 ## Finished (newest first)
 - 2026-12-24 W005 Lines are tested exactly against the obstacles, so none can be missed (Q011: "Let's do all of these cards. Starting with Q011."); demo 6 rewritten and renamed exactCrossings (see Item notes).
