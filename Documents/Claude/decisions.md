@@ -47,3 +47,8 @@ Affects: fcn_Dijkstra_findShortestPaths.m, demo 4.
 All six demos; and the functions' headers name Seth Tau (2018+) as the original author.  ← Q007 A, Q008 A
 Why: not given.
 Affects: DemoScripts/, the two functions' headers.
+
+## D008 · 2026-12-24 13:52 ET · Sean Brennan
+The GitHub repo is public: "Visibility was changed to public."  ← Q010
+Why: not given; Q010 asked it so that other IVSG repos can install this one.
+Affects: W009, W006, everything committed here from now on (Documents/Claude/ included).
