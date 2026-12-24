@@ -1,10 +1,10 @@
-# Handoff — 2026-12-24 03:24 ET
-Was doing: W007, the first release, Dijkstra_2026_12_24: release check passed, notes moved from script_demo_Dijkstra.m into README.md.
-Files touched (uncommitted): none once the W007 commit on claude/2026-12-24-after-merge is made (git log shows it)
+# Handoff — 2026-12-24 13:45 ET
+Was doing: W007, the first release, Dijkstra_2026_12_24: merged (0c256d0) and published by Sean; checked on GitHub.
+Files touched (uncommitted): none once the records commit on claude/2026-12-24-after-release is made (git log shows it)
 Running now: nothing
-Next step: Sean merges claude/2026-12-24-after-merge, then publishes the release from main. After that: `git fetch origin`, a new branch, W007 to Finished.
-Open questions: none
-Waiting on the user: the merge and the release (W007); W005 (exact obstacle test, wanted or not). Waiting on Templates: REQ_Dijkstra_W008.
-Gotchas found this session: `Utilities\` now exists here (DebugTools, git-ignored), so Claude's claudeRun_mainA to _mainC stop on their "nothing installed" assertion; that is not a fault of the demo.
+Next step: Sean answers Q010 (repo public or private, W009). If public: Claude reads the files and git history for private material and reports before Sean changes the setting.
+Open questions: Q010
+Waiting on the user: Q010; W005 (exact obstacle test, wanted or not). Waiting on Templates: REQ_Dijkstra_W008.
+Gotchas found this session: the GitHub repo is private, so the IVSG installer cannot fetch its releases (W009). `Utilities\` now exists here (DebugTools, git-ignored), so Claude's claudeRun_mainA to _mainC stop on their "nothing installed" assertion; that is not a fault of the demo.
 Commit message ready: none pending
-Context not carried over: none. Claude's hidden checks are in Project_Dijkstra\scratch; new: claudeRun_releaseCheck, _countA and _countB (test results counted section by section).
+Context not carried over: none. Claude's hidden checks are in Project_Dijkstra\scratch; claudeRun_releaseState asks GitHub, without a sign-in, what an installer would see.

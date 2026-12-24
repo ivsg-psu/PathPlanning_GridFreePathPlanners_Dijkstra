@@ -1,5 +1,5 @@
 # Work queue: Dijkstra   (updated 2026-12-24)
-Next IDs: Q010 · S001 · W009 · D008 · T002 · B003 · L001 · R001
+Next IDs: Q011 · S001 · W010 · D008 · T002 · B003 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,24 +14,25 @@ Next IDs: Q010 · S001 · W009 · D008 · T002 · B003 · L001 · R001
 - **step size (`accuracy`)**: how far apart the points are at which a line is tested against the obstacles, as a fraction of the line's length.
 
 ## Priorities
-*As of: 2026-12-24 03:24*
+*As of: 2026-12-24 13:45*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The repo has a first release on GitHub
-*Sean asked for it on 2026-12-24. The release check passes, and the notes are in README.md on the branch `claude/2026-12-24-after-merge`. The repo has never had a release.*
-- **Status:** Now
+### #1 Other IVSG repos can install this one
+*The first release is published, but the GitHub repo is private, and the IVSG installer finds only public repos.*
+- **Status:** Waiting
 - **Goal:** G2
-- **What:** Publish a first release, `Dijkstra_2026_12_24`, with notes written for the people who use the code.
-- **Why:** IVSG installers fetch the latest release of a library, not `main`. Until there is one, other repos cannot install this one that way, and never see the warning about the old function names.
-- **How:** README.md of the Templates repo, "Making a release": run the release check, move the notes from the header of `script_demo_Dijkstra.m` into README.md, merge, publish.
-- **Then:** The time starts after which the old names can go (W006).
+- **What:** Decide whether the GitHub repo becomes public, then make it so.
+- **Why:** Without a sign-in, GitHub answers "404 Not Found" for this repo and its release (tried 2026-12-24), as it would for an installer. The installer's own comment says every IVSG library must be a public repo. The README's `git clone` line also fails for anyone without access.
+- **How:** Claude first reads the files and the git history for private material, since `Documents/Claude/` would be public too; then Sean changes the visibility in GitHub's settings.
+- **Then:** Claude repeats the check without a sign-in.
 - **Next by:** Sean
-- **Next:** Merge the branch, then publish the release from `main` with the notes Claude posted in the chat (the same text is in README.md, "Release notes").
-- **Sean's part:** Light: one merge and the release itself
-- **Duration:** Sean 5 min (estimated)
+- **Next:** Answer Q010.
+- **Sean's part:** Light: one answer, then the setting on GitHub
+- **Duration:** Claude 5 min (estimated), Sean 5 min
 - **Can start:** now
-- **As of:** 2026-12-24 03:24
-- **ID:** W007
+- **Waits on:** Q010
+- **As of:** 2026-12-24 13:45
+- **ID:** W009
 
 ### #2 No obstacle can be missed, whatever the step size
 *Demo 6 shows the limit: a line is tested only at points, so a thin wall or a cut corner can slip between them, with no warning.*
@@ -61,9 +62,9 @@ Next IDs: Q010 · S001 · W009 · D008 · T002 · B003 · L001 · R001
 - **Next:** Say when a release with the warnings has been out long enough.
 - **Sean's part:** Light: one answer
 - **Duration:** Claude 5 min (estimated), Sean 5 min
-- **Can start:** after a release that holds the warnings
-- **Waits on:** a first release (W007), and time for callers to see the warning
-- **As of:** 2026-12-24 03:12
+- **Can start:** when callers have had time to see the warning
+- **Waits on:** time. The warnings are in release Dijkstra_2026_12_24, but reach callers through the installer only once the repo is public (W009)
+- **As of:** 2026-12-24 13:45
 - **ID:** W006
 
 ### #4 The demo player's test passes section by section too
@@ -87,7 +88,7 @@ Next IDs: Q010 · S001 · W009 · D008 · T002 · B003 · L001 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- (none)
+- **Q010** (W009) Should the Dijkstra GitHub repo become public, so that other IVSG repos can install it? (A) Check, then public: Claude reads the files and git history for private material and reports; Sean then changes the setting. (B) Keep it private: the installer cannot fetch it, and people with access clone it by hand; Claude says so in the README.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -108,6 +109,8 @@ Next IDs: Q010 · S001 · W009 · D008 · T002 · B003 · L001 · R001
 - **W003** (finished 2026-12-23) How it was checked: the bootstrap block and the installer are byte for byte those of Templates (release v1.8); the old names give the answers saved before the bug fixes on 300 of 300 random maps; all 7 test scripts pass; the main demo ran from a clean path with every demo played from the menu; every "Try this" change in the explanation files was run; the README's example was run as printed. All hidden, R2025b.
 
 ## Finished (newest first)
+- 2026-12-24 W007 The first release, `Dijkstra_2026_12_24`, published by Sean at 1:43 PM from `main` (0c256d0). Checked on GitHub: a full release, marked latest, with the whole notes. The repo is private, so installers cannot fetch it yet (W009).
+- 2026-12-24 Sean merged `claude/2026-12-24-after-merge` into `main` (pull request 3, 0c256d0). Checked after a fetch: `main` holds the same files as the branch's last commit, 8d7cc9d.
 - 2026-12-24 T001 The demo menu and the six demos on screen (order, pace, wording, look). Sean, 03:11: "Good, merging".
 - 2026-12-24 Sean merged `claude/2026-12-23-after-merge` into `main` (pull request 2, 6df4eb9). Checked after a fetch: `main` and the branch hold the same files.
 - 2026-12-23 W003 The repo follows IVSG template release v1.8: layout, bootstrap, demo menu, six demos with explanation files, README, method document; both functions renamed, with input checks and plots (see Item notes).
