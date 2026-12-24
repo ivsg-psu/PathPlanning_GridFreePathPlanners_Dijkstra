@@ -34,6 +34,7 @@
 %   % * Renamed from script_demo_Dijkstra_stepSize, and rewritten: the
 %   %   repo's function now calculates the crossings, so the test at points
 %   %   is done here, only to compare
+%   % * Solid lines only
 
 % TO-DO:
 %
@@ -196,7 +197,7 @@ patch(demoAxes, sceneData.WallXY(:,1), sceneData.WallXY(:,2), [0.6 0.6 0.6], 'Di
 
 % Stages 2 and 4: the line to test
 if 2 == stage || 4 == stage
-	plot(demoAxes, pointXY([1 end],1), pointXY([1 end],2), 'k:', 'LineWidth', 2, 'DisplayName', 'The straight line, start to end');
+	plot(demoAxes, pointXY([1 end],1), pointXY([1 end],2), 'k-', 'LineWidth', 2,'DisplayName', 'The straight line, start to end');
 end
 
 % Stage 3: the path found with this many points, and the points tested on
@@ -228,7 +229,7 @@ end
 % Stage 5: the two paths
 if 5 == stage
 	coarsePath = sceneData.PathNodes{1};
-	plot(demoAxes, pointXY(coarsePath,1), pointXY(coarsePath,2), 'r--', 'LineWidth', 3, ...
+	plot(demoAxes, pointXY(coarsePath,1), pointXY(coarsePath,2), 'r-', 'LineWidth', 4,...
 		'DisplayName', sprintf('%.0f points per line: %.2f, wrong', numel(sceneData.TestX{1}), sceneData.PathLengths(1)));
 	plot(demoAxes, pointXY(sceneData.ExactNodes,1), pointXY(sceneData.ExactNodes,2), 'b-', 'LineWidth', 4, ...
 		'DisplayName', sprintf('Calculated crossings: %.2f, right', sceneData.ExactLength));

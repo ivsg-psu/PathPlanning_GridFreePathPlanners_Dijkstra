@@ -1,5 +1,5 @@
 # Work queue: Dijkstra   (updated 2026-12-24)
-Next IDs: Q012 · S001 · W011 · D010 · T003 · B003 · L002 · R001
+Next IDs: Q013 · S001 · W012 · D010 · T003 · B003 · L003 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -13,7 +13,7 @@ Next IDs: Q012 · S001 · W011 · D010 · T003 · B003 · L002 · R001
 - **the old names**: `fcn_Dijkstra_paths` and `fcn_point_to_point_distances`, which now only warn and call the two functions above.
 
 ## Priorities
-*As of: 2026-12-24 14:55*
+*As of: 2026-12-24 15:04*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The rewritten demo 6 looks right on screen, and the exact obstacle test is on main
@@ -32,7 +32,24 @@ Next IDs: Q012 · S001 · W011 · D010 · T003 · B003 · L002 · R001
 - **As of:** 2026-12-24 14:55
 - **ID:** T002
 
-### #2 The two old function names are gone
+### #2 The obstacle test is compared with the Path library's own tool
+*Sean, 2026-12-24 15:01: the Path library has a tool for exactly this, "that function went through a lot of testing and bug fixes." W005 was written from scratch, without looking there first.*
+- **Status:** Waiting
+- **Goal:** G1
+- **What:** Run both on the same lines, then keep one: the library's function, or this repo's own.
+- **Why:** Two versions of one calculation in two repos are two places for bugs. Against that: using the library gives this repo its first dependency.
+- **How:** Read the library's function and its tests; run it on the test cases and the 300 random maps of W005, above all on touched corners, lines along edges, and lines that start inside; list every difference.
+- **Then:** Sean chooses, with the differences in hand.
+- **Next by:** Sean
+- **Next:** Answer Q012.
+- **Sean's part:** Light: the library's folder and the function's name, then one choice
+- **Duration:** Claude 15 min (estimated), Sean 5 min
+- **Can start:** when Q012 is answered
+- **Waits on:** Q012
+- **As of:** 2026-12-24 15:04
+- **ID:** W011
+
+### #3 The two old function names are gone
 *They stay for now so that code in other repos keeps running, and give a deprecation warning each time.*
 - **Status:** Blocked
 - **Goal:** G1
@@ -49,7 +66,7 @@ Next IDs: Q012 · S001 · W011 · D010 · T003 · B003 · L002 · R001
 - **As of:** 2026-12-24 13:53
 - **ID:** W006
 
-### #3 The demo player's test passes section by section too
+### #4 The demo player's test passes section by section too
 *One section of `script_test_fcn_Dijkstra_demoPanels` (figure 20018) fails when it runs in a fresh hidden MATLAB, and passes when the whole script runs. The Templates repo's original does the same.*
 - **Status:** Blocked
 - **Goal:** G2
@@ -66,7 +83,7 @@ Next IDs: Q012 · S001 · W011 · D010 · T003 · B003 · L002 · R001
 - **As of:** 2026-12-24 03:24
 - **ID:** W008
 
-### #4 Claude cannot search other repos from this one
+### #5 Claude cannot search other repos from this one
 *On 2026-12-24 Claude searched other repos on GitHub without asking (L001). Sean stopped it.*
 - **Status:** Blocked
 - **Goal:** G2
@@ -79,7 +96,7 @@ Next IDs: Q012 · S001 · W011 · D010 · T003 · B003 · L002 · R001
 - **Sean's part:** Light: one decision, in the Kit's chat
 - **Duration:** Claude 5 min (estimated)
 - **Can start:** when the Kit answers
-- **Waits on:** Kit (REQ_Dijkstra_W010)
+- **Waits on:** Kit (REQ_Dijkstra_W010; taken as Kit W113)
 - **As of:** 2026-12-24 14:51
 - **ID:** W010
 
@@ -87,11 +104,11 @@ Next IDs: Q012 · S001 · W011 · D010 · T003 · B003 · L002 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- (none)
+- **Q012** (W011) The Path library has a tested tool that finds where a line meets a polygon; this repo now has its own. Which should `fcn_Dijkstra_calcPointToPointDistances` use? (A) Compare first: Sean names the library's folder (read only) and the function; Claude runs both on the same lines and reports the differences. (B) Use the library's: this repo then installs the Path library. (C) Keep this repo's own, with no dependency.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- **T002** Demo 6, rewritten: run `script_demo_Dijkstra`, then choose 6. Judge: is it clear why testing points is not enough? Is panel 4 (the two red circles) easy to read? Is the pace right? Details: `Documents/Documentation_Dijkstra_planningMethod.md`, "Tests for the user".
+- **T002** Demo 6, rewritten: run `script_demo_Dijkstra`, then choose 6. Judge: is it clear why testing points is not enough? Is panel 4 (the two red circles) easy to read? Is the pace right? Details: `Documents/Documentation_Dijkstra_planningMethod.md`, "Tests for the user". Sean's first comment (15:01), "avoid dotted lines in all demos", is done: demos 2 and 6 now draw solid lines.
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
@@ -100,6 +117,7 @@ Next IDs: Q012 · S001 · W011 · D010 · T003 · B003 · L002 · R001
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
 - **L001** (Sean, 2026-12-24 14:51) "This violates the intent of so many rules that we'll need to think of a way to prevent this." Claude had searched other repos on GitHub without asking. What an account can reach is not permission to reach it; questions about other repos' code go to RepoCensus. → proposed layer: global, with a settings rule or hook (W010)
+- **L002** (Sean, 2026-12-24 15:01) "avoid dotted lines in all demos" → proposed layer: skill (Templates' demo rules); in this repo's CLAUDE.md already. Claude also counts dashed lines.
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*

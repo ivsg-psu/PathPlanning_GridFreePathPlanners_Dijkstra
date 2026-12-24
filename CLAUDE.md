@@ -39,6 +39,7 @@
 - Units and axes: any consistent unit; x and y in a flat plane (D004).
 - Node 1 is always the start (from the header of `fcn_Dijkstra_findShortestPaths`).
 - In the distance matrix, `Inf` means "no straight line"; the value in row m, column n is the distance from m to n, and may differ from n to m (D002).
+- Demos draw solid lines only, never dotted or dashed: lines are told apart by color and width (L002).
 - `demoPanels`, `demoMenu` and `demoIcon` are copies from the Templates repo, renamed: a fix to them goes there as a change request, never only here.
 
 ## Related repos

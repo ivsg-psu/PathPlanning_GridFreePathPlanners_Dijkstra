@@ -29,6 +29,7 @@
 %
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Left out the input accuracy, which is no longer used
+% - Solid lines only
 
 % TO-DO:
 %
@@ -168,7 +169,7 @@ end
 
 % Stage 1: the straight line that would be shortest, if it were free
 if stage <= 2
-	plot(demoAxes, pointXY([1 numPoints],1), pointXY([1 numPoints],2), 'r:', 'LineWidth', 2, 'DisplayName', 'The straight line: blocked');
+	plot(demoAxes, pointXY([1 numPoints],1), pointXY([1 numPoints],2), 'r-', 'LineWidth', 2,'DisplayName', 'The straight line: blocked');
 end
 
 % Stage 3: every line that is free, as one plot object (NaN between lines)

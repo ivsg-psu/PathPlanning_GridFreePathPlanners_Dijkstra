@@ -42,7 +42,7 @@ Until 2026-12-24 this repo tested points along the line, and the input `accuracy
 
 ## The last panel
 
-![The last panel of the demo: a thin wall between the start and the end, the wrong path straight through it in dashed red, and the right path around it in blue](../Images/DemoExplanation_exactCrossings_lastPanel.png)
+![The last panel of the demo: a thin wall between the start and the end, the wrong path straight through it in red, and the right path around it in blue](../Images/DemoExplanation_exactCrossings_lastPanel.png)
 
 ## Try this
 
