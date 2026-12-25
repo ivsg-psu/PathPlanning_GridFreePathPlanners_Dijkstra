@@ -6,11 +6,14 @@ function p2pdist = fcn_Dijkstra_calcPointToPointDistances(xpoints, ypoints, xver
 % FORMAT:
 %
 %       p2pdist = fcn_Dijkstra_calcPointToPointDistances(...
-%           xpoints, ypoints, xvert, yvert, polysplit, accuracy, ...
+%           xpoints, ypoints, xvert, yvert, polysplit, ...
 %           (FigNum=figNum))
 %
 %      Optional inputs are given as Name=Value pairs after the required
 %      inputs, in any order. Any option not given takes its default.
+%
+%      Older code also gives a sixth input, accuracy, after polysplit. It
+%      may stay there, but is no longer used.
 %
 % INPUTS:
 %
@@ -19,18 +22,12 @@ function p2pdist = fcn_Dijkstra_calcPointToPointDistances(xpoints, ypoints, xver
 %      used, as long as all inputs use the same one.
 %
 %      xvert, yvert: the x and y of the obstacles' vertices, each a vector,
-%      one obstacle after the other, in order around each obstacle
+%      one obstacle after the other, in order around each obstacle. An
+%      obstacle with no area (one or two vertices) blocks nothing.
 %
 %      polysplit: an M x 2 matrix, one row per obstacle: the positions in
 %      xvert and yvert of its first and last vertex. Use zeros(0,2) for no
 %      obstacles.
-%
-%      accuracy: how small a step to take along each line when testing
-%      whether it crosses an obstacle, as a fraction of the line's length,
-%      above 0 and up to 1 (0.01 tests 101 points on every line). If it does
-%      not divide 1 evenly, the next smaller step that does is used. An
-%      obstacle narrower than a step can be missed, and so can a corner
-%      that a line only just cuts.
 %
 %     (OPTIONAL INPUTS, given as Name=Value pairs)
 %
@@ -38,13 +35,19 @@ function p2pdist = fcn_Dijkstra_calcPointToPointDistances(xpoints, ypoints, xver
 %      input checking or debugging, no figures will be generated, and sets
 %      up code to maximize speed.
 %
+%     (OLD INPUT, still allowed after polysplit)
+%
+%      accuracy: not used. Until 2026_12_24, lines were tested only at
+%      points, and this was the step between them. Any value gives the same
+%      answer.
+%
 % OUTPUTS:
 %
 %      p2pdist: an N x N matrix. The value in row m, column n is the
 %      distance from point m to point n, in the unit of the inputs, or Inf
-%      if an obstacle blocks the line. A line along an obstacle's edge is
-%      not blocked. The matrix is the same both ways, with zeros on its
-%      diagonal.
+%      if any part of the line is inside an obstacle, however short. A line
+%      along an obstacle's edge, or touching a corner, is not blocked. The
+%      matrix is the same both ways, with zeros on its diagonal.
 %
 % DEPENDENCIES:
 %
@@ -54,7 +57,7 @@ function p2pdist = fcn_Dijkstra_calcPointToPointDistances(xpoints, ypoints, xver
 %
 %       % Two points with a square between them
 %       p2pdist = fcn_Dijkstra_calcPointToPointDistances([0 3], [0 0], ...
-%           [1 2 2 1], [-1 -1 1 1], [1 4], 0.01);
+%           [1 2 2 1], [-1 -1 1 1], [1 4]);
 %
 %       See the script:
 %       script_test_fcn_Dijkstra_calcPointToPointDistances for a full test
@@ -82,6 +85,13 @@ function p2pdist = fcn_Dijkstra_calcPointToPointDistances(xpoints, ypoints, xver
 %   % * Renamed from fcn_point_to_point_distances, and moved to IVSG function
 %   %   template v1.2: input checks, an optional plot, fast mode. The
 %   %   results are unchanged
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Dijkstra_calcPointToPointDistances
+%   % * The places where a line crosses an obstacle's edges are now
+%   %   calculated, instead of testing points along the line, so no thin
+%   %   obstacle or cut corner can be missed
+%   % * The input accuracy is no longer used, and may be left out
 
 % TO-DO:
 %
@@ -100,7 +110,7 @@ arguments
     xvert
     yvert
     polysplit
-    accuracy
+    accuracy = [] %#ok<INUSA> % Not used; kept so that older code still runs
     options.FigNum = [] % Figure to plot into; [] for no plot, -1 for fast mode
 end
 
@@ -174,12 +184,6 @@ if 0==flag_max_speed
                     'last vertex: whole numbers from 1 to the number of vertices, first not above last.']);
             end
         end
-
-        % Check accuracy: a fraction of a line's length
-        if ~isnumeric(accuracy) || ~isscalar(accuracy) || ~(accuracy>0 && accuracy<=1)
-            error('Dijkstra:calcPointToPointDistances:badAccuracy', ...
-                'accuracy must be one number, above 0 and up to 1: the step as a fraction of each line''s length.');
-        end
     end
 end
 
@@ -204,20 +208,40 @@ end
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+% Each obstacle's vertices as [x y] rows, and the box around it
+numObstacles = size(polysplit,1);
+obstacleXY = cell(numObstacles,1);
+lowestXY = zeros(numObstacles,2);
+highestXY = zeros(numObstacles,2);
+for obs = 1:numObstacles
+    theseVertices = polysplit(obs,1):polysplit(obs,2);
+    obstacleXY{obs} = [reshape(xvert(theseVertices),[],1) reshape(yvert(theseVertices),[],1)];
+    lowestXY(obs,:) = min(obstacleXY{obs},[],1);
+    highestXY(obs,:) = max(obstacleXY{obs},[],1);
+end
+
+% Distances shorter than this count as zero, so that rounding errors do not
+% turn a line along an edge into one that cuts it. It is about 5000 times
+% the rounding error of the largest coordinate.
+allCoordinates = [xpoints(:); ypoints(:); xvert(:); yvert(:)];
+tolerance = 1e-12*max(abs(allCoordinates));
+
 p2pdist = ones(length(xpoints))*inf; % start all distances at inf
-numTests = ceil(round(1/accuracy,6)) + 1; % number of points to test on each line, both ends included (round removes tiny division errors)
 for m = 1:length(xpoints) % check all points
     for n = m:length(xpoints) % only need to go from m to length(xpoints) due to symmetry
         if m == n
             p2pdist(m,n) = 0; % distance from any point to itself is zero
         else
-            xtest = linspace(xpoints(m),xpoints(n),numTests); % points to test between the two endpoints
-            ytest = linspace(ypoints(m),ypoints(n),numTests);
+            startXY = [xpoints(m) ypoints(m)];
+            endXY = [xpoints(n) ypoints(n)];
+
+            % Only obstacles whose box meets the line's box can block it
+            nearObstacles = find(all(lowestXY<=max(startXY,endXY) & highestXY>=min(startXY,endXY),2));
             valid = 1; % assume valid unless found otherwise
-            for obs = 1:size(polysplit,1) % check each obstacle
-                [in, on] = inpolygon(xtest,ytest,xvert(polysplit(obs,1):polysplit(obs,2)),yvert(polysplit(obs,1):polysplit(obs,2))); % check for being both in and on
-                if min(on-in)<0 % if the line goes through an obstacle (not just along edge)
+            for ith_near = 1:numel(nearObstacles) % check each obstacle near the line
+                if fcn_INTERNAL_isLineBlocked(startXY, endXY, obstacleXY{nearObstacles(ith_near)}, tolerance)
                     valid = 0; % not valid line
+                    break
                 end
             end
             if valid == 1 % if the line does not go through an obstacle
@@ -300,6 +324,65 @@ end % Ends main function
 %
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% fcn_INTERNAL_isLineBlocked
+function flagIsBlocked = fcn_INTERNAL_isLineBlocked(startXY, endXY, vertexXY, tolerance)
+% True when some part of the line from startXY to endXY is inside the
+% obstacle whose vertices are the rows of vertexXY.
+%
+% The line is cut into pieces wherever it meets the obstacle's outline.
+% Between two cuts it cannot change from outside to inside, so testing the
+% middle of each piece settles the whole piece.
+nextXY = vertexXY([2:end 1],:); % the other end of the edge that starts at each vertex
+lineLength = norm(endXY-startXY);
+
+if lineLength<=tolerance
+    % Both ends are the same place: test that place
+    middleXY = (startXY+endXY)/2;
+else
+    % Each vertex, seen from the line: how far along it, and how far to its
+    % side (positive on one side, negative on the other)
+    direction = (endXY-startXY)/lineLength;
+    fromStart = vertexXY-startXY;
+    alongLine = fromStart(:,1)*direction(1) + fromStart(:,2)*direction(2);
+    toSide = fromStart(:,1)*direction(2) - fromStart(:,2)*direction(1);
+    nextAlongLine = alongLine([2:end 1]);
+    nextToSide = toSide([2:end 1]);
+
+    % Cuts at the vertices that lie on the line, and where an edge goes from
+    % one side of the line to the other
+    flagsOnLine = abs(toSide)<=tolerance;
+    flagsCross = (toSide>tolerance & nextToSide<-tolerance) | (toSide<-tolerance & nextToSide>tolerance);
+    fractionOfEdge = toSide(flagsCross)./(toSide(flagsCross)-nextToSide(flagsCross));
+    crossings = alongLine(flagsCross) + fractionOfEdge.*(nextAlongLine(flagsCross)-alongLine(flagsCross));
+    cuts = [alongLine(flagsOnLine); crossings];
+    cuts = sort([0; cuts(cuts>0 & cuts<lineLength); lineLength]);
+
+    % The middle of each piece; pieces with no real length are skipped
+    flagsRealPiece = diff(cuts)>tolerance;
+    middles = (cuts(1:end-1)+cuts(2:end))/2;
+    middleXY = startXY + middles(flagsRealPiece)*direction;
+end
+
+% A middle that lies on an edge belongs to a piece along that edge, which is
+% free. Any other middle inside the obstacle means the line is blocked.
+flagIsBlocked = false;
+middleXY = middleXY(inpolygon(middleXY(:,1),middleXY(:,2),vertexXY(:,1),vertexXY(:,2)),:);
+edgeXY = nextXY-vertexXY;
+edgeLengthsSquared = sum(edgeXY.^2,2);
+for ith_middle = 1:size(middleXY,1)
+    % The distance to the nearest place on each edge
+    fromVertex = middleXY(ith_middle,:)-vertexXY;
+    fractionOfEdge = sum(fromVertex.*edgeXY,2)./edgeLengthsSquared;
+    fractionOfEdge(0==edgeLengthsSquared) = 0; % two equal vertices: an edge with no length
+    fractionOfEdge = min(max(fractionOfEdge,0),1);
+    distancesToEdges = sqrt(sum((fromVertex-fractionOfEdge.*edgeXY).^2,2));
+    if all(distancesToEdges>tolerance)
+        flagIsBlocked = true;
+        return
+    end
+end
+end % Ends fcn_INTERNAL_isLineBlocked
 
 %% fcn_INTERNAL_isVectorPair
 function flagIsPair = fcn_INTERNAL_isVectorPair(xValues, yValues)

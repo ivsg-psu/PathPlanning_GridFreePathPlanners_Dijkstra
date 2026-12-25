@@ -29,11 +29,16 @@
 % - First release: two bug fixes, new function names, a menu of six demos,
 %   % and IVSG template release v1.8; see README.md, "Release notes",
 %   % release Dijkstra_2026_12_24
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Lines are tested exactly against the obstacles, and the two old function
+%   % names are removed; see README.md, "Release notes",
+%   % release Dijkstra_2026_12_24b
 
 % TO-DO:
 %
-% 2026_12_23 by Sean Brennan, sbrennan@psu.edu
-% - Remove the two old names once no other repo calls them
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu
+% - (none)
 
 
 %% Make sure we are running out of root directory
@@ -164,7 +169,7 @@ demoList = {
 	'script_demo_Dijkstra_oneWayLines',     'One-way lines change the way there and the way back',    'about 15 s';
 	'script_demo_Dijkstra_unreachableGoal', 'Recognize a goal that cannot be reached',                'about 15 s';
 	'script_demo_Dijkstra_searchSpreads',   'Watch the search spread over a larger map',              'about 25 s';
-	'script_demo_Dijkstra_stepSize',        'See a coarse step miss an obstacle',                     'about 20 s';
+	'script_demo_Dijkstra_exactCrossings',  'See how a thin wall is never missed',                    'about 20 s';
 	};
 
 if flagShowDemoMenu

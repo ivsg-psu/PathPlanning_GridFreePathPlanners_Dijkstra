@@ -92,8 +92,8 @@ function menuResult = fcn_Dijkstra_demoMenu(demoList, options)
 %
 %       % Two demos: the scripts must be on the path
 %       demoList = {
-%           'script_demo_Dijkstra_smallGraph', 'Small graph', 'about 15 s';
-%           'script_demo_Dijkstra_stepSize',    'Step size',      'about 10 s'};
+%           'script_demo_Dijkstra_smallGraph',      'Small graph',      'about 15 s';
+%           'script_demo_Dijkstra_aroundObstacles', 'Around obstacles', 'about 10 s'};
 %       fcn_Dijkstra_demoMenu(demoList, MenuTitle='Dijkstra demos');
 %
 %       See the script:
@@ -142,6 +142,9 @@ function menuResult = fcn_Dijkstra_demoMenu(demoList, options)
 % - Copied from the Templates repo, release Templates_2026_12_23 (where it
 %   % is named fcn_Templates_demoMenu), with its names, error IDs and debug flags
 %   % renamed for this repo. The entries above are the Templates repo's.
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - The example in the header names a demo that still exists; no code changed
 
 % TO-DO:
 %

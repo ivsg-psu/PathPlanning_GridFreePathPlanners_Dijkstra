@@ -39,23 +39,25 @@
 - Units and axes: any consistent unit; x and y in a flat plane (D004).
 - Node 1 is always the start (from the header of `fcn_Dijkstra_findShortestPaths`).
 - In the distance matrix, `Inf` means "no straight line"; the value in row m, column n is the distance from m to n, and may differ from n to m (D002).
+- Demos draw solid lines only, never dotted or dashed: lines are told apart by color and width (L002).
 - `demoPanels`, `demoMenu` and `demoIcon` are copies from the Templates repo, renamed: a fix to them goes there as a change request, never only here.
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
 - This repo's code calls no other IVSG repo and needs no toolbox (checked with `requiredFilesAndProducts`, 2026-12-23).
 - Templates (`Errata\MATLAB\Templates`): the layout, the bootstrap block, the installer and the three demo functions come from there.
-- Repos that call the old function names: none found in 83 public repos (RepoCensus, 2026-12-23); 204 repos were not searched, so there may be some (W006).
+- Repos that call the old function names, removed 2026-12-24: none found in 83 public repos (RepoCensus, 2026-12-23); 204 repos were not searched, so there may be some. README.md, "Code that uses the old function names", says what to change.
 
 ## Glossary
 - `p2pdist`: square matrix of point-to-point distances, `Inf` where a straight line is blocked.
 - `polysplit`: one row per obstacle; its two columns are the first and last position of that obstacle's corners in `xvert`, `yvert`.
-- `accuracy`: the step used to test a line against obstacles, as a fraction of the line's length (0.01 = 101 points), not a distance.
+- `accuracy`: old sixth input of `fcn_Dijkstra_calcPointToPointDistances`, not used since 2026-12-24 (W005); kept in place so that older calls still run.
 - `nodeDist`, `nodePath`, `pathCols`: per node, the shortest distance from node 1, the nodes on that path (one row per node, zeros at the end), and how many nodes it has.
 - settled: a node whose shortest distance is final; `searchOrder` lists them in that order.
 
 ## Gotchas
-- `fcn_Dijkstra_paths` and `fcn_point_to_point_distances` are only the old names: they warn (`Dijkstra:deprecatedName`), then call the new functions (D005). Change the new ones, never these.
-- An unreachable node has an empty path (zeros, `pathCols` 0); the old name `fcn_Dijkstra_paths` still gives the path `1` (D006).
-- An obstacle, or a cut corner, can be missed when the step is coarse, with no warning: lines are tested only at points, and a point on an edge counts as free (demo 6; W005).
+- The old names `fcn_Dijkstra_paths` and `fcn_point_to_point_distances` are gone since 2026-12-24 (D011); they live on only in histories and release notes.
+- An unreachable node has an empty path (zeros, `pathCols` 0) (D006).
+- Where a line crosses an obstacle is calculated here, not by the Path library; README.md has a check for its bug fixes every 6 months (D010, W012).
+- Lines are tested exactly since 2026-12-24 (W005). To check them with `inpolygon`, leave out the obstacle's own edges: rounding puts some points of a slanted edge "inside". A line along an edge is free.
 - Running the demo menu writes `Data/answersSoFar_Dijkstra_demo.mat` (git-ignored); runs with answers in advance do not.
