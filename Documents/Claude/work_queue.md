@@ -1,5 +1,5 @@
 # Work queue: Dijkstra   (updated 2026-12-24)
-Next IDs: Q016 · S001 · W015 · D012 · T003 · B003 · L004 · R001
+Next IDs: Q016 · S001 · W015 · D012 · T003 · B003 · L005 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -13,42 +13,29 @@ Next IDs: Q016 · S001 · W015 · D012 · T003 · B003 · L004 · R001
 - **the old names**: `fcn_Dijkstra_paths` and `fcn_point_to_point_distances`, the names of the two functions above until 2026-12-23; removed on 2026-12-24 (D011).
 
 ## Priorities
-*As of: 2026-12-24 21:01*
+*As of: 2026-12-24 21:13*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The demo player's test passes section by section too
 *Two sections of `script_test_fcn_Dijkstra_demoPanels` do not pass every time in a hidden MATLAB. Figure 20018 failed on the night of 2026-12-23 to 24 when run by itself, and passed in both section-by-section runs on the evening of 2026-12-24. Figure 20017 wants 3 frames in 0.3 s: it failed with five MATLABs running, and once in three runs by itself.*
 - **Status:** Blocked
 - **Goal:** G2
-- **What:** Take over the corrected test script from the Templates repo, once there is one (taken there as Templates W055, 2026-12-24 15:10).
+- **What:** Take over the corrected demo player and its test script from Templates release Templates_2026_12_24b, once Sean has merged and published it there. Both sections are repaired in it (Templates W054, W055).
 - **Why:** The release check runs test scripts section by section, so it can meet these failures. The planning functions are not involved. For 20018 the demos are not affected either: it needs a small figure and a plot with its own title, and no demo here has one.
-- **How:** Requests REQ_Dijkstra_W008 (20018) and REQ_Dijkstra_W014 (20017) in the Templates mailbox; then copy the newer file, renamed for this repo.
+- **How:** Requests REQ_Dijkstra_W008 (20018) and REQ_Dijkstra_W014 (20017) in the Templates mailbox, both answered. Causes, from the receipts: 20018, the default figure size is not the same in every hidden run; 20017, too few frames on a busy computer. Copy both files, renamed for this repo, and follow that release's other update steps.
 - **Then:** Claude reruns the test and closes this card.
 - **Next by:** Templates
-- **Next:** Answer the requests.
-- **Sean's part:** Unattended: nothing
-- **Duration:** Claude 5 min (estimated)
-- **Can start:** when Templates answers
-- **Waits on:** Templates (REQ_Dijkstra_W008, REQ_Dijkstra_W014)
-- **As of:** 2026-12-24 20:41
+- **Next:** Publish the release.
+- **Sean's part:** Light: the merge and release in Templates, then one merge here
+- **Duration:** Claude 10 min (estimated)
+- **Can start:** when Templates_2026_12_24b is published
+- **Waits on:** Templates (release Templates_2026_12_24b)
+- **As of:** 2026-12-24 21:13
 - **ID:** W008 (and W014)
 
-### #2 Bug fixes in the Path library's crossing tool are checked every 6 months
-*This repo keeps its own calculation of where a line crosses an obstacle (D010), so a fix in the Path library does not arrive here by itself.*
-- **Status:** Someday
-- **Goal:** G1
-- **What:** Read the newer entries in the revision history of the Path library's `fcn_Path_findSensorHitOnWall`, and test here for the same bugs.
-- **Why:** Sean, 2026-12-24 18:42: "to make sure there's no bug fixes in Path that might pass into Dijkstra also."
-- **How:** The steps and the log are in README.md, "Check the Path library every 6 months". Folder on this computer: `CLAUDE.local.md`.
-- **Then:** Claude adds a row to the README's log and moves the date 6 months on; this card stays.
-- **Next by:** Claude
-- **Next:** Do the check in June 2027.
-- **Sean's part:** Unattended: nothing, unless a fix is needed
-- **Duration:** Claude 5 min (estimated)
-- **Can start:** 2027-06-24
-- **Waits on:** the date
-- **As of:** 2026-12-24 18:42
-- **ID:** W012
+## Scheduled
+*Checks that repeat or are months away; not cards (L004). A check that finds work makes a card then.*
+- **W012** Every 6 months, next 2027-06-15: does a bug fix in the Path library's `fcn_Path_findSensorHitOnWall` also matter here? Steps and log: README.md, "Check the Path library every 6 months". Started by the Claude app's scheduled task `dijkstra-path-library-check` on Sean's computer (June 15 and December 15, 9 AM).
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -69,6 +56,7 @@ Next IDs: Q016 · S001 · W015 · D012 · T003 · B003 · L004 · R001
 - **L001** (Sean, 2026-12-24 14:51) "This violates the intent of so many rules that we'll need to think of a way to prevent this." Claude had searched other repos on GitHub without asking. What an account can reach is not permission to reach it; questions about other repos' code go to RepoCensus. → proposed layer: global, with a settings rule or hook (now the Kit's task, Kit W113)
 - **L002** (Sean, 2026-12-24 15:01) "avoid dotted lines in all demos" → proposed layer: skill (Templates' demo rules); in this repo's CLAUDE.md already. Claude also counts dashed lines.
 - **L003** (Sean, 2026-12-24 18:42) "Please push questions with Q panels so that Sean can answer "other" with textboxes." → proposed layer: global. Q012 and Q013 were asked in the message with two buttons in the next-step box, which has no text box; every question goes out with the question tool (`AskUserQuestion`).
+- **L004** (Sean, 2026-12-24 21:10) "Cards as Sean is using them are meant to be things that should be done in the next days/weeks, and they let Sean know which repos are struggling to keep up with changes and which are good." A check months away is a scheduled item, not a card. → proposed layer: skill (session-handoff, cards.md)
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
