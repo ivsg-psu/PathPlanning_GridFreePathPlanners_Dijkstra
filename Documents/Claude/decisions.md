@@ -63,3 +63,8 @@ Affects: W005, fcn_Dijkstra_calcPointToPointDistances.m, demo 6.
 This repo keeps its own crossing calculation: "let's use (A) but document clearly in the README that the function was compared to Path's function, and make a reminder there to check periodically (once every 6 months or so) to make sure there's no bug fixes in Path that might pass into Dijkstra also."  ← Q013 A
 Why: the two gave the same answers (W011); the reminder covers the cost, that fixes in the Path library do not arrive here.
 Affects: README.md, W011, W012.
+
+## D011 · 2026-12-24, between 18:43 and 19:08 ET · Sean Brennan
+The two old function names are removed: "Remove now".  ← Q015; supersedes the forwarders of D005, and the old name's answer in D006
+Why: not given. The question said that no callers were found in 83 public repos, and that 204 repos were not searched.
+Affects: fcn_Dijkstra_paths.m, fcn_point_to_point_distances.m and their test scripts (deleted), README.md, W006, style_exceptions.md.

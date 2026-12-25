@@ -43,11 +43,15 @@
 %   %   code that gives it still runs
 % - In script_demo_Dijkstra_exactCrossings
 %   % * Demo 6, rewritten and renamed from script_demo_Dijkstra_stepSize
+% - In fcn_Dijkstra_paths and fcn_point_to_point_distances
+%   % * Removed. These old names gave a warning in the release before. Use
+%   %   fcn_Dijkstra_findShortestPaths and
+%   %   fcn_Dijkstra_calcPointToPointDistances
 
 % TO-DO:
 %
-% 2026_12_23 by Sean Brennan, sbrennan@psu.edu
-% - Remove the two old names once no other repo calls them
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu
+% - (none)
 
 
 %% Make sure we are running out of root directory

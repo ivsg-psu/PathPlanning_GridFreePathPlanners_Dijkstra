@@ -6,7 +6,7 @@
 
 ## Review now
 
-- T002: demo 6 on screen (under "Tests for the user").
+(nothing)
 
 ## 1. What it is for
 
@@ -52,31 +52,21 @@ The second step works with any matrix of distances, not only one from the first 
 
 ## 6. The old names
 
-`fcn_Dijkstra_paths` and `fcn_point_to_point_distances` are the names from before 2026-12-23. They still work: each gives the warning `Dijkstra:deprecatedName`, then calls the new function without its input checks. The lines printed under the warning show which line of your code still uses the old name.
-
-One answer differs: for a node that cannot be reached, `fcn_Dijkstra_paths` still gives the path `1` with 1 node, as before, where the new function gives an empty path.
+`fcn_Dijkstra_paths` and `fcn_point_to_point_distances` are the names from before 2026-12-23. They were removed on 2026-12-24. What to change in code that uses them: `README.md`, "Code that uses the old function names".
 
 ## 7. How it is tested
 
 - `script_test_fcn_Dijkstra_findShortestPaths`: known answers, and 400 random graphs (200 of them one-way) compared with MATLAB's own `digraph` and `distances`.
 - `script_test_fcn_Dijkstra_calcPointToPointDistances`: known answers for squares and an L shape, thin walls, corners just cut or just touched, lines along edges at 100 angles, map-sized coordinates, wrong inputs, and 40 random obstacles checked with `inpolygon` and `polyshape`.
-- `script_test_fcn_Dijkstra_paths` and `script_test_fcn_point_to_point_distances`: the old names warn and give their old answers.
+- The crossing calculation was also compared with the Path library's `fcn_Path_findSensorHitOnWall` on 2026-12-24, with the same answers; `README.md`, "Check the Path library every 6 months", has the result and the steps for the next check.
 
 ## 8. Plan
 
-1. Remove the two old names once no other repo calls them.
+1. Every 6 months, check the Path library for bug fixes (next: June 2027; steps in `README.md`).
 
 ## Tests for the user
 
-**T002** Demo 6, rewritten on 2026-12-24. Run this from the repo root, then choose 6:
-```
-script_demo_Dijkstra
-```
-- Is it clear why testing points along a line is not enough?
-- Is panel 4 easy to read: the two red circles where the line meets the wall?
-- Is the pace right?
-
-(T001, the demo menu and the six demos on screen, passed 2026-12-24.)
+(none open)
 
 ## Open questions
 
@@ -89,6 +79,8 @@ script_demo_Dijkstra
 - 2026-12-23, Claude, for Sean Brennan: wrote this file, with the move to template release v1.8.
 - 2026-12-24 03:11, Sean Brennan, T001 (the demo menu and the six demos on screen), passed: "Good, merging".
 - 2026-12-24, Claude, for Sean Brennan ("Let's do all of these cards. Starting with Q011."): section 5, lines are now tested exactly (W005).
+- 2026-12-24, Sean Brennan, T002 (demo 6, rewritten: is the story clear, is panel 4 easy to read, is the pace right?), passed: "Yes, it is right". Before that, 15:01: "avoid dotted lines in all demos"; done.
+- 2026-12-24, Claude, for Sean Brennan ("Remove now"): section 6, the two old names are removed (W006); section 7, the comparison with the Path library (W011).
 
 ## Sources
 

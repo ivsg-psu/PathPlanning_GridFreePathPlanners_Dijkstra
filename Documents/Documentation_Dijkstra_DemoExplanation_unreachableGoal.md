@@ -36,8 +36,6 @@ else
 end
 ```
 
-The old function name `fcn_Dijkstra_paths` gives the path `1`, with 1 node, for such a point. It looks like a real path, which is why the new function gives an empty one.
-
 ## The last panel
 
 ![The last panel of the demo: three walls around the goal, open on the right, and the shortest path in blue going below the walls and in through the opening](../Images/DemoExplanation_unreachableGoal_lastPanel.png)

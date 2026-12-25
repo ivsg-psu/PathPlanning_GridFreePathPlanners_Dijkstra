@@ -46,7 +46,7 @@
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
 - This repo's code calls no other IVSG repo and needs no toolbox (checked with `requiredFilesAndProducts`, 2026-12-23).
 - Templates (`Errata\MATLAB\Templates`): the layout, the bootstrap block, the installer and the three demo functions come from there.
-- Repos that call the old function names: none found in 83 public repos (RepoCensus, 2026-12-23); 204 repos were not searched, so there may be some (W006).
+- Repos that call the old function names, removed 2026-12-24: none found in 83 public repos (RepoCensus, 2026-12-23); 204 repos were not searched, so there may be some. README.md, "Code that uses the old function names", says what to change.
 
 ## Glossary
 - `p2pdist`: square matrix of point-to-point distances, `Inf` where a straight line is blocked.
@@ -56,7 +56,8 @@
 - settled: a node whose shortest distance is final; `searchOrder` lists them in that order.
 
 ## Gotchas
-- `fcn_Dijkstra_paths` and `fcn_point_to_point_distances` are only the old names: they warn (`Dijkstra:deprecatedName`), then call the new functions (D005). Change the new ones, never these.
-- An unreachable node has an empty path (zeros, `pathCols` 0); the old name `fcn_Dijkstra_paths` still gives the path `1` (D006).
+- The old names `fcn_Dijkstra_paths` and `fcn_point_to_point_distances` are gone since 2026-12-24 (D011); they live on only in histories and release notes.
+- An unreachable node has an empty path (zeros, `pathCols` 0) (D006).
+- Where a line crosses an obstacle is calculated here, not by the Path library; README.md has a check for its bug fixes every 6 months (D010, W012).
 - Lines are tested exactly since 2026-12-24 (W005). To check them with `inpolygon`, leave out the obstacle's own edges: rounding puts some points of a slanted edge "inside". A line along an edge is free.
 - Running the demo menu writes `Data/answersSoFar_Dijkstra_demo.mat` (git-ignored); runs with answers in advance do not.

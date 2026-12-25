@@ -178,10 +178,6 @@ Gives the shortest path, and its length, from the first point to every other poi
 
 Play the demos and show their menu. They are the IVSG template's functions, renamed for this repo, and are not needed for planning.
 
-#### fcn_Dijkstra_paths, fcn_point_to_point_distances
-
-Old names of the first two functions, kept so that older code still runs. See <a href="#code-that-uses-the-old-function-names">Code that uses the old function names</a>.
-
 <a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
 
 ***
@@ -286,13 +282,9 @@ setenv("MATLABFLAG_DIJKSTRA_FLAG_DO_DEBUG","0");
 | fcn_Dijkstra_paths | fcn_Dijkstra_findShortestPaths |
 | fcn_point_to_point_distances | fcn_Dijkstra_calcPointToPointDistances |
 
-The old names still work, and give a warning that names the new one. The lines MATLAB prints under the warning show which line of your code to change. The inputs are the same. One output differs: for a point that cannot be reached, the new function gives an empty path, where the old name still gives the path `1`.
+The old names have been removed. Code that calls them stops with "Unrecognized function or variable": replace the old name with the new one. The inputs are the same. One output differs: for a point that cannot be reached, the new function gives an empty path (zeros, and 0 points), where the old one gave the path `1`.
 
-The old names will be removed in a later release. To hide the warning until then:
-
-```matlab
-warning('off','Dijkstra:deprecatedName');
-```
+Release Dijkstra_2026_12_24 is the last one with the old names. There they still work, and give a warning that shows which line of your code to change.
 
 <a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
 
