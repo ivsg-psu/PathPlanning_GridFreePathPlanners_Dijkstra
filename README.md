@@ -284,7 +284,7 @@ setenv("MATLABFLAG_DIJKSTRA_FLAG_DO_DEBUG","0");
 
 The old names have been removed. Code that calls them stops with "Unrecognized function or variable": replace the old name with the new one. The inputs are the same. One output differs: for a point that cannot be reached, the new function gives an empty path (zeros, and 0 points), where the old one gave the path `1`.
 
-Release Dijkstra_2026_12_24 is the last one with the old names. There they still work, and give a warning that shows which line of your code to change.
+Release Dijkstra_2026_12_24, the first one, is the last with the old names; they are gone since Dijkstra_2026_12_24b. There they still work, and give a warning that shows which line of your code to change.
 
 <a href="#pathplanning_gridfreepathplanners_dijkstra">Back to top</a>
 
@@ -301,6 +301,30 @@ Distributed under the MIT License. See `LICENSE` for more information.
 ## Release notes
 
 Releases are listed newest first. Each release's full notes are cut from the demo script's revision history at release time.
+
+### Dijkstra_2026_12_24b: exact obstacle test, old names removed
+
+Lines are now tested exactly against the obstacles, so a thin wall or a cut corner is never missed. The two old function names are gone. This is the second release of the same day, so its name ends in b.
+
+#### Fixed
+
+* **Missed obstacles.** `fcn_Dijkstra_calcPointToPointDistances` calculates where a line crosses an obstacle's edges, instead of testing points along the line. Before, an obstacle thinner than the step between two tested points could be missed, with no warning, and the path then went through it.
+* **Lines along a slanted edge.** A line that runs along a slanted edge and past its end could be blocked by a rounding error. It is now free, like every line along an edge.
+
+#### What's new
+
+* **No step size to choose.** The input `accuracy` is no longer used. It may be left out; code that gives it still runs.
+* **Demo 6** is rewritten: it shows why testing points along a line is not enough, and how the crossings are calculated. Its script is now `script_demo_Dijkstra_exactCrossings` (was `script_demo_Dijkstra_stepSize`).
+* **Compared with the Path library.** Its `fcn_Path_findSensorHitOnWall` leads to the same answers; see <a href="#check-the-path-library-every-6-months">Check the Path library every 6 months</a>.
+
+#### How to update
+
+* Replace `fcn_Dijkstra_paths` with `fcn_Dijkstra_findShortestPaths`, and `fcn_point_to_point_distances` with `fcn_Dijkstra_calcPointToPointDistances`. The inputs are the same; see <a href="#code-that-uses-the-old-function-names">Code that uses the old function names</a>.
+
+#### What may break
+
+* **The old function names are removed.** Code that still calls them stops with "Unrecognized function or variable". They work, with a warning, in release Dijkstra_2026_12_24.
+* **Some answers change.** Where an obstacle was missed before, the distance is now `Inf`, and the shortest path may be longer, or there may be none.
 
 ### Dijkstra_2026_12_24: first release
 

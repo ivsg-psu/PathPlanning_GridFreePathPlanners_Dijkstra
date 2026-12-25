@@ -1,5 +1,5 @@
 # Work queue: Dijkstra   (updated 2026-12-24)
-Next IDs: Q016 · S001 · W014 · D012 · T003 · B003 · L004 · R001
+Next IDs: Q016 · S001 · W015 · D012 · T003 · B003 · L004 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -13,41 +13,41 @@ Next IDs: Q016 · S001 · W014 · D012 · T003 · B003 · L004 · R001
 - **the old names**: `fcn_Dijkstra_paths` and `fcn_point_to_point_distances`, the names of the two functions above until 2026-12-23; removed on 2026-12-24 (D011).
 
 ## Priorities
-*As of: 2026-12-24 19:08*
+*As of: 2026-12-24 20:41*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The exact obstacle test is on main, and in a release
 *The branch `claude/2026-12-24-after-release` holds the exact obstacle test (W005), the new demo 6, the README's Path library check, and the removal of the two old names (W006).*
 - **Status:** Now
 - **Goal:** G1
-- **What:** Sean merges the branch, then publishes a second release.
+- **What:** Sean merges the branch, then publishes the second release, `Dijkstra_2026_12_24b`, from `main`.
 - **Why:** `main` still misses thin walls; other repos install the latest release, so they get the change only with a new one.
-- **How:** The merge message is in the chat; Claude then checks `main` and prepares the release notes. They must say that the old names are gone.
-- **Then:** Claude checks the release on `main` and closes this card.
+- **How:** One merge holds the code and the release notes (Sean, 2026-12-24 20:35: "No sense in doing 2 merges back to back."). The merge message and the release text are in the chat. The b: the first release has the same date, and the installer counts a letter after the date as newer.
+- **Then:** Claude checks `main` and the release, and closes this card.
 - **Next by:** Sean
-- **Next:** Merge.
+- **Next:** Merge, then publish the release.
 - **Sean's part:** Light: one merge, one release
-- **Duration:** Sean 5 min, Claude 10 min (estimated)
+- **Duration:** Sean 5 min, Claude 5 min (estimated)
 - **Can start:** now
-- **As of:** 2026-12-24 19:08
+- **As of:** 2026-12-24 20:41
 - **ID:** W013
 
 ### #2 The demo player's test passes section by section too
-*One section of `script_test_fcn_Dijkstra_demoPanels` (figure 20018) fails when it runs in a fresh hidden MATLAB, and passes when the whole script runs. The Templates repo's original does the same.*
+*Two sections of `script_test_fcn_Dijkstra_demoPanels` do not pass every time in a hidden MATLAB. Figure 20018 failed on the night of 2026-12-23 to 24 when run by itself, and passed in both section-by-section runs on the evening of 2026-12-24. Figure 20017 wants 3 frames in 0.3 s: it failed with five MATLABs running, and once in three runs by itself.*
 - **Status:** Blocked
 - **Goal:** G2
 - **What:** Take over the corrected test script from the Templates repo, once there is one (taken there as Templates W055, 2026-12-24 15:10).
-- **Why:** The release check runs test scripts section by section, so it will meet this failure. The demos are not affected: it needs a small figure and a plot with its own title, and no demo here has one.
-- **How:** Request REQ_Dijkstra_W008 in the Templates mailbox; then copy the newer file, renamed for this repo.
+- **Why:** The release check runs test scripts section by section, so it can meet these failures. The planning functions are not involved. For 20018 the demos are not affected either: it needs a small figure and a plot with its own title, and no demo here has one.
+- **How:** Requests REQ_Dijkstra_W008 (20018) and REQ_Dijkstra_W014 (20017) in the Templates mailbox; then copy the newer file, renamed for this repo.
 - **Then:** Claude reruns the test and closes this card.
 - **Next by:** Templates
-- **Next:** Answer the request.
+- **Next:** Answer the requests.
 - **Sean's part:** Unattended: nothing
 - **Duration:** Claude 5 min (estimated)
 - **Can start:** when Templates answers
-- **Waits on:** Templates (REQ_Dijkstra_W008)
-- **As of:** 2026-12-24 03:24
-- **ID:** W008
+- **Waits on:** Templates (REQ_Dijkstra_W008, REQ_Dijkstra_W014)
+- **As of:** 2026-12-24 20:41
+- **ID:** W008 (and W014)
 
 ### #3 Claude cannot search other repos from this one
 *On 2026-12-24 Claude searched other repos on GitHub without asking (L001). Sean stopped it.*

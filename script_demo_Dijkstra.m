@@ -31,22 +31,9 @@
 %   % release Dijkstra_2026_12_24
 %
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% (release in progress)
-% - In fcn_Dijkstra_calcPointToPointDistances
-%   % * No obstacle can be missed: the places where a line crosses an
-%   %   obstacle's edges are calculated, instead of testing points along the
-%   %   line. Some distances change to Inf, and some paths become longer,
-%   %   where a thin obstacle or a cut corner was missed before
-%   % * Fixed: a line that runs along a slanted edge and past its end could
-%   %   be blocked by a rounding error
-%   % * The input accuracy is no longer used. It may be left out, and older
-%   %   code that gives it still runs
-% - In script_demo_Dijkstra_exactCrossings
-%   % * Demo 6, rewritten and renamed from script_demo_Dijkstra_stepSize
-% - In fcn_Dijkstra_paths and fcn_point_to_point_distances
-%   % * Removed. These old names gave a warning in the release before. Use
-%   %   fcn_Dijkstra_findShortestPaths and
-%   %   fcn_Dijkstra_calcPointToPointDistances
+% - Lines are tested exactly against the obstacles, and the two old function
+%   % names are removed; see README.md, "Release notes",
+%   % release Dijkstra_2026_12_24b
 
 % TO-DO:
 %
