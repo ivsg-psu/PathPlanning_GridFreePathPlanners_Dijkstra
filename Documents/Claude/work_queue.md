@@ -13,7 +13,7 @@ Next IDs: Q016 · S001 · W015 · D012 · T003 · B003 · L004 · R001
 - **the old names**: `fcn_Dijkstra_paths` and `fcn_point_to_point_distances`, the names of the two functions above until 2026-12-23; removed on 2026-12-24 (D011).
 
 ## Priorities
-*As of: 2026-12-24 20:56*
+*As of: 2026-12-24 21:01*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The demo player's test passes section by section too
@@ -33,24 +33,7 @@ Next IDs: Q016 · S001 · W015 · D012 · T003 · B003 · L004 · R001
 - **As of:** 2026-12-24 20:41
 - **ID:** W008 (and W014)
 
-### #2 Claude cannot search other repos from this one
-*On 2026-12-24 Claude searched other repos on GitHub without asking (L001). Sean stopped it.*
-- **Status:** Blocked
-- **Goal:** G2
-- **What:** Take over the prevention that Sean and the Kit choose.
-- **Why:** The rule was there and did not hold; a promise in one session does not protect the next.
-- **How:** Request REQ_Dijkstra_W010 in the Kit's mailbox, with the evidence and five ideas.
-- **Then:** Claude checks that the new rule stops such a command here.
-- **Next by:** Kit
-- **Next:** Prepare the choice for Sean.
-- **Sean's part:** Light: one decision, in the Kit's chat
-- **Duration:** Claude 5 min (estimated)
-- **Can start:** when the Kit answers
-- **Waits on:** Kit (REQ_Dijkstra_W010; taken as Kit W113)
-- **As of:** 2026-12-24 14:51
-- **ID:** W010
-
-### #3 Bug fixes in the Path library's crossing tool are checked every 6 months
+### #2 Bug fixes in the Path library's crossing tool are checked every 6 months
 *This repo keeps its own calculation of where a line crosses an obstacle (D010), so a fix in the Path library does not arrive here by itself.*
 - **Status:** Someday
 - **Goal:** G1
@@ -83,7 +66,7 @@ Next IDs: Q016 · S001 · W015 · D012 · T003 · B003 · L004 · R001
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
-- **L001** (Sean, 2026-12-24 14:51) "This violates the intent of so many rules that we'll need to think of a way to prevent this." Claude had searched other repos on GitHub without asking. What an account can reach is not permission to reach it; questions about other repos' code go to RepoCensus. → proposed layer: global, with a settings rule or hook (W010)
+- **L001** (Sean, 2026-12-24 14:51) "This violates the intent of so many rules that we'll need to think of a way to prevent this." Claude had searched other repos on GitHub without asking. What an account can reach is not permission to reach it; questions about other repos' code go to RepoCensus. → proposed layer: global, with a settings rule or hook (now the Kit's task, Kit W113)
 - **L002** (Sean, 2026-12-24 15:01) "avoid dotted lines in all demos" → proposed layer: skill (Templates' demo rules); in this repo's CLAUDE.md already. Claude also counts dashed lines.
 - **L003** (Sean, 2026-12-24 18:42) "Please push questions with Q panels so that Sean can answer "other" with textboxes." → proposed layer: global. Q012 and Q013 were asked in the message with two buttons in the next-step box, which has no text box; every question goes out with the question tool (`AskUserQuestion`).
 
@@ -107,6 +90,7 @@ Next IDs: Q016 · S001 · W015 · D012 · T003 · B003 · L004 · R001
   Any hit is not enough because the planner's lines start and end on corners: touching counts as a hit, and with a negative tolerance a line from corner to corner through an obstacle has none. The same maps moved to map-sized coordinates (4,500 km from zero) give the same counts, except that the first and last rows both miss one line, 8 micrometers deep, about the size of the rounding allowance there. Not compared: obstacles with inward corners, beyond the L shape. All hidden, R2025b; the library was only read, never changed.
 
 ## Finished (newest first)
+- 2026-12-24 W010 Handed to the Kit, which took it as Kit W113 (receipt 14:52). Off this list (Sean, 21:01: "none of this is work that is done here"). The prevention itself is not in place yet; until it is, L001 holds here.
 - 2026-12-24 W013 The second release, `Dijkstra_2026_12_24b`, published by Sean at 8:56 PM from `main` (0a69571, pull request 4, merged by Sean). Checked after a fetch: `main` holds the same files as the branch's last commit, 4a6bc8b. Checked on GitHub without a sign-in: a full release, marked latest, made from 0a69571, with the whole notes.
 - 2026-12-24 W006 The two old function names and their test scripts are removed (Q015: "Remove now"; D011). No code here calls them; the 5 remaining test scripts and the main demo pass. RepoCensus found no callers in 83 public repos; 204 repos were not searched.
 - 2026-12-24 T002 Demo 6, rewritten, on screen (story, panel 4, pace). Sean: "Yes, it is right" (Q014 A).
