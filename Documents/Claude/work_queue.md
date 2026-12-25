@@ -13,25 +13,10 @@ Next IDs: Q016 · S001 · W015 · D012 · T003 · B003 · L005 · R001
 - **the old names**: `fcn_Dijkstra_paths` and `fcn_point_to_point_distances`, the names of the two functions above until 2026-12-23; removed on 2026-12-24 (D011).
 
 ## Priorities
-*As of: 2026-12-24 21:13*
+*As of: 2026-12-24 22:25*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The demo player's test passes section by section too
-*Two sections of `script_test_fcn_Dijkstra_demoPanels` do not pass every time in a hidden MATLAB. Figure 20018 failed on the night of 2026-12-23 to 24 when run by itself, and passed in both section-by-section runs on the evening of 2026-12-24. Figure 20017 wants 3 frames in 0.3 s: it failed with five MATLABs running, and once in three runs by itself.*
-- **Status:** Blocked
-- **Goal:** G2
-- **What:** Take over the corrected demo player and its test script from Templates release Templates_2026_12_24b, once Sean has merged and published it there. Both sections are repaired in it (Templates W054, W055).
-- **Why:** The release check runs test scripts section by section, so it can meet these failures. The planning functions are not involved. For 20018 the demos are not affected either: it needs a small figure and a plot with its own title, and no demo here has one.
-- **How:** Requests REQ_Dijkstra_W008 (20018) and REQ_Dijkstra_W014 (20017) in the Templates mailbox, both answered. Causes, from the receipts: 20018, the default figure size is not the same in every hidden run; 20017, too few frames on a busy computer. Copy both files, renamed for this repo, and follow that release's other update steps.
-- **Then:** Claude reruns the test and closes this card.
-- **Next by:** Templates
-- **Next:** Publish the release.
-- **Sean's part:** Light: the merge and release in Templates, then one merge here
-- **Duration:** Claude 10 min (estimated)
-- **Can start:** when Templates_2026_12_24b is published
-- **Waits on:** Templates (release Templates_2026_12_24b)
-- **As of:** 2026-12-24 21:13
-- **ID:** W008 (and W014)
+(none: every card is finished)
 
 ## Scheduled
 *Checks that repeat or are months away; not cards (L004). A check that finds work makes a card then.*
@@ -53,7 +38,7 @@ Next IDs: Q016 · S001 · W015 · D012 · T003 · B003 · L005 · R001
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
-- **L001** (Sean, 2026-12-24 14:51) "This violates the intent of so many rules that we'll need to think of a way to prevent this." Claude had searched other repos on GitHub without asking. What an account can reach is not permission to reach it; questions about other repos' code go to RepoCensus. → proposed layer: global, with a settings rule or hook (now the Kit's task, Kit W113)
+- **L001** (Sean, 2026-12-24 14:51) "This violates the intent of so many rules that we'll need to think of a way to prevent this." Claude had searched other repos on GitHub without asking. What an account can reach is not permission to reach it; questions about other repos' code go to RepoCensus. → proposed layer: global, with a settings rule or hook. In the global rules since 2026-12-24 (section Git, Kit W113), which say that a guard refuses such commands; the guard is not checked from here
 - **L002** (Sean, 2026-12-24 15:01) "avoid dotted lines in all demos" → proposed layer: skill (Templates' demo rules); in this repo's CLAUDE.md already. Claude also counts dashed lines.
 - **L003** (Sean, 2026-12-24 18:42) "Please push questions with Q panels so that Sean can answer "other" with textboxes." → proposed layer: global. Q012 and Q013 were asked in the message with two buttons in the next-step box, which has no text box; every question goes out with the question tool (`AskUserQuestion`).
 - **L004** (Sean, 2026-12-24 21:10) "Cards as Sean is using them are meant to be things that should be done in the next days/weeks, and they let Sean know which repos are struggling to keep up with changes and which are good." A check months away is a scheduled item, not a card. → proposed layer: skill (session-handoff, cards.md)
@@ -78,6 +63,7 @@ Next IDs: Q016 · S001 · W015 · D012 · T003 · B003 · L005 · R001
   Any hit is not enough because the planner's lines start and end on corners: touching counts as a hit, and with a negative tolerance a line from corner to corner through an obstacle has none. The same maps moved to map-sized coordinates (4,500 km from zero) give the same counts, except that the first and last rows both miss one line, 8 micrometers deep, about the size of the rounding allowance there. Not compared: obstacles with inward corners, beyond the L shape. All hidden, R2025b; the library was only read, never changed.
 
 ## Finished (newest first)
+- 2026-12-24 W008, W014 The repo follows IVSG template release v1.10: the demo player and its test script are the copies from release Templates_2026_12_24b, renamed. Sections 20017 and 20018 no longer fail by chance. Checked, all hidden, R2025b: the release check found no failure with four other MATLABs running; with none, all 59 sections of the player's test passed, and 20017 and 20018 passed three times each by themselves; the six demos give the same pictures as before. The demo icons, the menu, the installer and the bootstrap already matched v1.10.
 - 2026-12-24 W010 Handed to the Kit, which took it as Kit W113 (receipt 14:52). Off this list (Sean, 21:01: "none of this is work that is done here"). The prevention itself is not in place yet; until it is, L001 holds here.
 - 2026-12-24 W013 The second release, `Dijkstra_2026_12_24b`, published by Sean at 8:56 PM from `main` (0a69571, pull request 4, merged by Sean). Checked after a fetch: `main` holds the same files as the branch's last commit, 4a6bc8b. Checked on GitHub without a sign-in: a full release, marked latest, made from 0a69571, with the whole notes.
 - 2026-12-24 W006 The two old function names and their test scripts are removed (Q015: "Remove now"; D011). No code here calls them; the 5 remaining test scripts and the main demo pass. RepoCensus found no callers in 83 public repos; 204 repos were not searched.
