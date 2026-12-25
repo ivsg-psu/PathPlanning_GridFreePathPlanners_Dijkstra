@@ -13,26 +13,10 @@ Next IDs: Q016 · S001 · W015 · D012 · T003 · B003 · L004 · R001
 - **the old names**: `fcn_Dijkstra_paths` and `fcn_point_to_point_distances`, the names of the two functions above until 2026-12-23; removed on 2026-12-24 (D011).
 
 ## Priorities
-*As of: 2026-12-24 20:41*
+*As of: 2026-12-24 20:56*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The exact obstacle test is on main, and in a release
-*The branch `claude/2026-12-24-after-release` holds the exact obstacle test (W005), the new demo 6, the README's Path library check, and the removal of the two old names (W006).*
-- **Status:** Now
-- **Goal:** G1
-- **What:** Sean merges the branch, then publishes the second release, `Dijkstra_2026_12_24b`, from `main`.
-- **Why:** `main` still misses thin walls; other repos install the latest release, so they get the change only with a new one.
-- **How:** One merge holds the code and the release notes (Sean, 2026-12-24 20:35: "No sense in doing 2 merges back to back."). The merge message and the release text are in the chat. The b: the first release has the same date, and the installer counts a letter after the date as newer.
-- **Then:** Claude checks `main` and the release, and closes this card.
-- **Next by:** Sean
-- **Next:** Merge, then publish the release.
-- **Sean's part:** Light: one merge, one release
-- **Duration:** Sean 5 min, Claude 5 min (estimated)
-- **Can start:** now
-- **As of:** 2026-12-24 20:41
-- **ID:** W013
-
-### #2 The demo player's test passes section by section too
+### #1 The demo player's test passes section by section too
 *Two sections of `script_test_fcn_Dijkstra_demoPanels` do not pass every time in a hidden MATLAB. Figure 20018 failed on the night of 2026-12-23 to 24 when run by itself, and passed in both section-by-section runs on the evening of 2026-12-24. Figure 20017 wants 3 frames in 0.3 s: it failed with five MATLABs running, and once in three runs by itself.*
 - **Status:** Blocked
 - **Goal:** G2
@@ -49,7 +33,7 @@ Next IDs: Q016 · S001 · W015 · D012 · T003 · B003 · L004 · R001
 - **As of:** 2026-12-24 20:41
 - **ID:** W008 (and W014)
 
-### #3 Claude cannot search other repos from this one
+### #2 Claude cannot search other repos from this one
 *On 2026-12-24 Claude searched other repos on GitHub without asking (L001). Sean stopped it.*
 - **Status:** Blocked
 - **Goal:** G2
@@ -66,7 +50,7 @@ Next IDs: Q016 · S001 · W015 · D012 · T003 · B003 · L004 · R001
 - **As of:** 2026-12-24 14:51
 - **ID:** W010
 
-### #4 Bug fixes in the Path library's crossing tool are checked every 6 months
+### #3 Bug fixes in the Path library's crossing tool are checked every 6 months
 *This repo keeps its own calculation of where a line crosses an obstacle (D010), so a fix in the Path library does not arrive here by itself.*
 - **Status:** Someday
 - **Goal:** G1
@@ -123,6 +107,7 @@ Next IDs: Q016 · S001 · W015 · D012 · T003 · B003 · L004 · R001
   Any hit is not enough because the planner's lines start and end on corners: touching counts as a hit, and with a negative tolerance a line from corner to corner through an obstacle has none. The same maps moved to map-sized coordinates (4,500 km from zero) give the same counts, except that the first and last rows both miss one line, 8 micrometers deep, about the size of the rounding allowance there. Not compared: obstacles with inward corners, beyond the L shape. All hidden, R2025b; the library was only read, never changed.
 
 ## Finished (newest first)
+- 2026-12-24 W013 The second release, `Dijkstra_2026_12_24b`, published by Sean at 8:56 PM from `main` (0a69571, pull request 4, merged by Sean). Checked after a fetch: `main` holds the same files as the branch's last commit, 4a6bc8b. Checked on GitHub without a sign-in: a full release, marked latest, made from 0a69571, with the whole notes.
 - 2026-12-24 W006 The two old function names and their test scripts are removed (Q015: "Remove now"; D011). No code here calls them; the 5 remaining test scripts and the main demo pass. RepoCensus found no callers in 83 public repos; 204 repos were not searched.
 - 2026-12-24 T002 Demo 6, rewritten, on screen (story, panel 4, pace). Sean: "Yes, it is right" (Q014 A).
 - 2026-12-24 W011 The obstacle test compared with the Path library's `fcn_Path_findSensorHitOnWall`: same answers. This repo keeps its own (Q013 A, D010); README.md says so, with a check every 6 months (W012; see Item notes).
