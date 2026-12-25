@@ -9,7 +9,7 @@
 % sbrennan@psu.edu
 %
 % IVSG template: main demo v1.9 (2026-12-23)
-% IVSG template release: v1.8 (2026-12-23)
+% IVSG template release: v1.10 (2026-12-24)
 %
 % The purpose of the code is to plan the shortest path around polygon
 % obstacles without a grid. One function measures the straight-line distance
@@ -34,6 +34,13 @@
 % - Lines are tested exactly against the obstacles, and the two old function
 %   % names are removed; see README.md, "Release notes",
 %   % release Dijkstra_2026_12_24b
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% (release in progress)
+% - In fcn_Dijkstra_demoPanels and its test script
+%   % * Newer copies, from IVSG template release v1.10: two test cases no
+%   %   longer fail by chance, and a plot's own title has room in short
+%   %   figures. The planning functions have not changed
 
 % TO-DO:
 %

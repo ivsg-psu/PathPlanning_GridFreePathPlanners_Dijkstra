@@ -30,7 +30,7 @@
 - Release check (slow, installs DebugTools): the `if 1==0` section in `script_demo_Dijkstra.m`.
 
 ## Layout (only what differs from the profile's standard)
-- None: IVSG template release v1.8 (2026-12-23); `dependencies.json` is `[]`, so nothing is installed.
+- None: IVSG template release v1.10 (2026-12-24); `dependencies.json` is `[]`, so nothing is installed.
 
 ## Single sources ("one list in one place")
 - The demos: `demoList` in `script_demo_Dijkstra.m` (EDIT HERE).
